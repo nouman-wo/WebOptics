@@ -1,3 +1,3 @@
 export default function Team() {
-  return <h1 className="text-3xl font-semibold">Team</h1>
+  return <h1>Team</h1>
 }

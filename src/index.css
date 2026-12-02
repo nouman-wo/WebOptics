@@ -1,1 +1,52 @@
 @import "tailwindcss";
+@theme {
+  --font-site: var(--font-sans);
+}
+
+@layer base {
+  body {
+    @apply font-site text-base leading-relaxed;
+  }
+
+  h1 {
+    @apply text-3xl leading-tight font-semibold;
+  }
+}
+
+@layer components {
+  .about-section-background {
+    @apply bg-linear-to-br from-blue-100 via-[#eef3ff] to-[#e0eaff];
+  }
+
+  .type-display {
+    @apply text-[clamp(2.5rem,5.2vw,5.75rem)] leading-[.96] font-medium tracking-[-.065em];
+  }
+
+  .type-nav {
+    @apply text-base leading-tight;
+  }
+
+  .type-section {
+    @apply text-4xl leading-tight font-semibold tracking-tight sm:text-5xl;
+  }
+
+  .type-label {
+    @apply text-sm font-semibold tracking-wide;
+  }
+
+  .type-lead {
+    @apply text-lg leading-relaxed;
+  }
+
+  .type-card-title {
+    @apply text-xl leading-snug font-semibold tracking-tight;
+  }
+
+  .type-brand {
+    @apply text-xl leading-none font-semibold tracking-tight sm:text-2xl;
+  }
+
+  .type-action {
+    @apply text-sm leading-tight font-semibold;
+  }
+}

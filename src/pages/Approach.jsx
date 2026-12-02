@@ -1,3 +1,3 @@
 export default function Approach() {
-  return <h1 className="text-3xl font-semibold">Approach</h1>
+  return <h1>Approach</h1>
 }
