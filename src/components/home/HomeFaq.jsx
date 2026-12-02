@@ -57,7 +57,7 @@ export default function HomeFaq() {
                 <h3 className="type-card-title text-base">Still have questions?</h3>
                 <p className="mt-1 text-sm text-[#465b84]">Tell us how we can help.</p>
               </div>
-              <Link to="/contact" className="type-action inline-flex min-h-11 items-center gap-2 rounded-full bg-blue-700 px-4 text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700">
+              <Link to="/contact" className="action-motion type-action inline-flex min-h-11 items-center gap-2 primary-button px-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700">
                 <LuArrowRight aria-hidden="true" className="size-4" /> Contact Us
               </Link>
             </div>
@@ -66,7 +66,7 @@ export default function HomeFaq() {
           <div className="row-start-1 grid content-start gap-2.5 lg:col-start-2">
             {faqs.map(({ question, answer, Icon }, index) => (
               <details key={question} name="home-faq" open={index === 0} className="group rounded-2xl border border-blue-100 bg-white shadow-sm">
-                <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 rounded-2xl px-4 py-3 font-semibold hover:bg-blue-50/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 [&::-webkit-details-marker]:hidden">
+                <summary className="action-motion flex min-h-16 cursor-pointer list-none items-center gap-3 rounded-2xl px-4 py-3 font-semibold hover:bg-blue-50/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 [&::-webkit-details-marker]:hidden">
                   <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-600">
                     <Icon aria-hidden="true" className="size-5" />
                   </span>

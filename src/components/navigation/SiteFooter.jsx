@@ -2,7 +2,7 @@ import { Link, useMatch } from 'react-router-dom'
 import { LuArrowRight, LuMail, LuSend } from 'react-icons/lu'
 import { FaFacebookF, FaGithub, FaLinkedinIn, FaVimeoV, FaYoutube } from 'react-icons/fa'
 import { FaXTwitter } from 'react-icons/fa6'
-import { homeHeroImage } from '../../app/siteAssets.js'
+import { siteLogo } from '../../app/siteAssets.js'
 import { siteRoutes } from '../../app/siteRoutes.js'
 
 const quickLinks = [
@@ -84,21 +84,15 @@ export default function SiteFooter() {
 
       <div className="mx-auto grid gap-8 px-5 pt-4 pb-8 sm:grid-cols-2 sm:px-[4.75%] lg:grid-cols-[1.45fr_.8fr_.95fr_1.2fr] lg:gap-[3%]">
         <div>
-          <Link to="/" className="type-brand inline-flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
-            <span
-              aria-hidden="true"
-              className="block h-6 w-8 bg-size-[3215%_2413%] bg-position-[80.3%_76.4%] [clip-path:polygon(0_3%,29%_3%,40%_44%,33%_4%,64%_4%,72%_42%,70%_23%,75%_9%,86%_0,97%_7%,100%_20%,95%_35%,80%_48%,72%_48%,61%_96%,48%_96%,40%_52%,25%_100%,17%_100%)]"
-              style={{ backgroundImage: `url("${homeHeroImage}")` }}
-            />
-            WebOptics
+          <Link to="/" aria-label="WebOptics home" className="inline-flex focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
+            <img src={siteLogo} alt="" className="h-auto w-40" />
           </Link>
-          <p className="mt-2 text-sm text-blue-100">Innovative solutions. Better tomorrow.</p>
           <p className="mt-3 max-w-[30ch] text-sm text-blue-100">We design, build, and improve websites that help businesses grow and succeed online.</p>
           <ul className="mt-4 flex flex-wrap gap-2" aria-label="Social profiles">
             {socials.map(({ label, Icon, url }) => (
               <li key={label}>
                 {url ? (
-                  <a href={url} aria-label={label} className={`${socialClass} hover:bg-blue-600 focus-visible:outline-2 focus-visible:outline-white`}><Icon aria-hidden="true" className="size-3.5" /></a>
+                  <a href={url} aria-label={label} className={`action-motion ${socialClass} hover:bg-blue-600 focus-visible:outline-2 focus-visible:outline-white`}><Icon aria-hidden="true" className="size-3.5" /></a>
                 ) : (
                   <span aria-hidden="true" className={socialClass}><Icon className="size-3.5" /></span>
                 )}
@@ -118,7 +112,7 @@ export default function SiteFooter() {
             <div className="flex min-h-11 items-center gap-2 rounded-full bg-white py-1 pr-1 pl-3 text-slate-900">
               <LuMail aria-hidden="true" className="size-4 shrink-0 text-blue-600" />
               <input id="footer-email" name="email" type="email" autoComplete="email" required disabled={!newsletterUrl} placeholder="Your Email Address" className="w-full min-w-0 rounded-sm bg-transparent text-sm placeholder:text-slate-600 focus-visible:outline-2 focus-visible:outline-blue-600" />
-              <button type="submit" aria-label="Subscribe to the newsletter" disabled={!newsletterUrl} className="grid size-9 shrink-0 place-items-center rounded-full bg-blue-600 text-white enabled:cursor-pointer enabled:hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
+              <button type="submit" aria-label="Subscribe to the newsletter" disabled={!newsletterUrl} className="action-motion grid size-9 shrink-0 place-items-center primary-button enabled:cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
                 <LuSend aria-hidden="true" className="size-4" />
               </button>
             </div>

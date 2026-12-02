@@ -3,7 +3,6 @@ import {
   LuChartNoAxesCombined, LuGem, LuHandshake, LuHeadphones,
   LuLightbulb, LuRocket, LuShieldCheck, LuUsers,
 } from 'react-icons/lu'
-import { ImpactStatItems } from './HomeImpact.jsx'
 
 const laptopImage = `${import.meta.env.BASE_URL}images/home/laptop.png`
 
@@ -58,7 +57,7 @@ export default function HomeWhyChooseUs() {
       aria-labelledby="home-why-heading"
       className="relative isolate overflow-hidden bg-linear-to-br from-[#edf3fd] via-[#eaf1fc] to-blue-100 px-5 pt-14 pb-20 text-[#102764] sm:px-[4.25%] lg:pt-22 lg:pb-28"
     >
-      <SectionCornerCircles />
+      <SectionCornerCircles corners={['top-right', 'bottom-left']} />
 
       <div className="mx-auto max-w-7xl">
         <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_1fr]">
@@ -90,17 +89,13 @@ export default function HomeWhyChooseUs() {
           <LaptopVisual />
         </div>
 
-        <ul className="mt-8 grid grid-cols-2 gap-y-5 rounded-2xl border border-white/75 bg-white/55 px-3 py-5 shadow-sm shadow-blue-200/70 lg:mt-10 lg:grid-cols-4">
-          <ImpactStatItems renderStat={({ value, label, Icon }) => (
-            <li key={label} className="flex items-center gap-2 border-blue-200 px-2 even:border-l sm:gap-3 sm:px-4 lg:border-l lg:first:border-l-0">
-              <FeatureIcon Icon={Icon} />
-              <div>
-                <p className="text-xl leading-none font-semibold tracking-tight sm:text-2xl">{value}</p>
-                <p className="mt-1 text-xs leading-tight text-[#465b84] sm:text-sm">{label}</p>
-              </div>
-            </li>
-          )} />
-        </ul>
+        <div className="mt-8 flex items-center justify-center gap-4 border-y border-blue-200/75 py-5 text-center sm:gap-6 lg:mt-10">
+          <span aria-hidden="true" className="hidden h-px w-16 bg-linear-to-l from-blue-400 to-transparent sm:block" />
+          <p className="text-xl leading-tight font-semibold tracking-tight sm:text-3xl">
+            Clarity in code, <span className="text-blue-700">brilliance in design.</span>
+          </p>
+          <span aria-hidden="true" className="hidden h-px w-16 bg-linear-to-r from-blue-400 to-transparent sm:block" />
+        </div>
       </div>
     </section>
   )

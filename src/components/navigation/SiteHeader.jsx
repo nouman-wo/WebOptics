@@ -1,11 +1,10 @@
 import { useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { homeHeroImage } from '../../app/siteAssets.js'
+import { LuArrowRight } from 'react-icons/lu'
+import { siteLogo } from '../../app/siteAssets.js'
 import { siteRoutes } from '../../app/siteRoutes.js'
 
-const links = siteRoutes.filter(({ navigation }) => navigation === 'header')
-const primaryPaths = ['/services', '/projects', '/who-we-are', '/team']
-const primaryLinks = primaryPaths.flatMap((path) => links.filter((link) => link.path === path))
+const links = siteRoutes.filter(({ navigation, path }) => navigation === 'header' && path !== '/contact')
 const pillLink = 'rounded-full px-3 py-2 hover:bg-white/15 aria-[current=page]:bg-white/15'
 
 export default function SiteHeader({ overlay }) {
@@ -13,24 +12,21 @@ export default function SiteHeader({ overlay }) {
 
   return (
     <header className={`z-20 text-white ${overlay ? 'absolute inset-x-0 top-0' : 'relative bg-slate-950'}`}>
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-5 type-nav sm:px-8 lg:px-[3.25vw] lg:py-7">
-        <nav className="col-start-1 row-start-1 hidden w-fit items-center whitespace-nowrap rounded-full bg-slate-950/65 p-1 backdrop-blur-sm lg:flex" aria-label="Featured pages">
-          {primaryLinks.map(({ path, label }) => (
-            <NavLink key={path} to={path} className={pillLink}>{label}</NavLink>
-          ))}
-        </nav>
-        <Link className="col-start-2 row-start-1 inline-flex items-center gap-2 type-brand" to="/" aria-label="WebOptics home">
-          <span
-            aria-hidden="true"
-            className="block h-6 w-8 shrink-0 sm:h-[27px] sm:w-9 bg-size-[3215%_2413%] bg-position-[80.3%_76.4%] [clip-path:polygon(0_3%,29%_3%,40%_44%,33%_4%,64%_4%,72%_42%,70%_23%,75%_9%,86%_0,97%_7%,100%_20%,95%_35%,80%_48%,72%_48%,61%_96%,48%_96%,40%_52%,25%_100%,17%_100%)]"
-            style={{ backgroundImage: `url("${homeHeroImage}")` }}
-          />
-          WebOptics
-        </Link>
-        <div className="col-start-3 row-start-1 flex w-fit items-center gap-1 justify-self-end rounded-full bg-slate-950/65 p-1 backdrop-blur-sm">
-          <Link className="hidden rounded-full bg-white px-4 py-2 whitespace-nowrap text-slate-950 hover:bg-sky-100 sm:block" to="/contact">Let’s talk</Link>
-          <SiteMenu key={key} />
+      <div className="type-nav relative flex items-center justify-between gap-2 px-4 py-5 sm:px-8 lg:px-[3.25vw] lg:py-7">
+        <div>
+          <nav className="hidden items-center whitespace-nowrap rounded-full bg-slate-950/70 p-1 backdrop-blur-sm xl:flex" aria-label="Main navigation">
+            {links.map(({ path, label }) => (
+              <NavLink key={path} to={path} end={path === '/'} className={pillLink}>{label}</NavLink>
+            ))}
+          </nav>
+          <div className="xl:hidden"><SiteMenu key={key} /></div>
         </div>
+        <Link className="absolute top-1/2 left-[50vw] -translate-1/2 rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white lg:max-2xl:left-[calc(50vw+4rem)]" to="/" aria-label="WebOptics home">
+          <img src={siteLogo} alt="" className="h-auto w-28 sm:w-50" />
+        </Link>
+        <Link className="action-motion primary-button type-action inline-flex min-h-11 items-center gap-2 px-3 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:px-4" to="/contact">
+          Let’s talk <LuArrowRight aria-hidden="true" className="hidden size-4 sm:block" />
+        </Link>
       </div>
     </header>
   )
@@ -51,7 +47,7 @@ function SiteMenu() {
     <div className="relative" onKeyDown={handleEscape}>
       <button
         ref={trigger}
-        className="grid size-9 cursor-pointer place-items-center rounded-full hover:bg-white/15 aria-expanded:bg-white/15"
+        className="action-motion grid size-11 cursor-pointer place-items-center rounded-full bg-slate-950/70 hover:bg-slate-900 focus-visible:outline-2 focus-visible:outline-white aria-expanded:bg-slate-800"
         type="button"
         aria-label="Menu"
         aria-expanded={open}
@@ -60,7 +56,7 @@ function SiteMenu() {
       >
         <span className="h-2.5 w-4 border-y-2 border-current" aria-hidden="true" />
       </button>
-      <nav id="site-menu-links" className="absolute top-full right-0 mt-3 w-56 rounded-2xl border border-white/15 bg-slate-950 p-1.5 shadow-xl" aria-label="All pages" hidden={!open}>
+      <nav id="site-menu-links" className="absolute top-full left-0 mt-3 w-56 rounded-2xl border border-white/15 bg-slate-950 p-1.5 shadow-xl" aria-label="Main navigation" hidden={!open}>
         <ul>
           {links.map(({ path, label }) => (
             <li key={path}>

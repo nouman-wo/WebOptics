@@ -7,8 +7,8 @@ const impactStats = [
   { value: '100%', label: 'Client Satisfaction', Icon: LuHandshake },
 ]
 
-export function ImpactStatItems({ renderStat }) {
-  return impactStats.map(renderStat)
+export function ImpactStatItems({ limit = impactStats.length, renderStat }) {
+  return impactStats.slice(0, limit).map(renderStat)
 }
 
 export default function HomeImpact() {

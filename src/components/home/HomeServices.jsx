@@ -66,7 +66,7 @@ export default function HomeServices() {
       aria-labelledby="home-services-heading"
       className="relative isolate overflow-hidden rounded-t-2xl bg-[#eef3fc] px-5 pt-10 pb-14 text-[#102764] sm:px-[4.25%]"
     >
-      <SectionCornerCircles />
+      <SectionCornerCircles corners={['top-left', 'bottom-right']} />
 
       <div className="mx-auto max-w-7xl">
         <header className="mx-auto max-w-xl text-center">
@@ -90,7 +90,7 @@ export default function HomeServices() {
               <Link
                 to="/services"
                 aria-label={`Explore services, including ${title}`}
-                className="group flex h-full min-h-28 items-start gap-3 rounded-2xl border border-white/90 bg-linear-to-br from-white/75 to-white/30 p-4 shadow-sm shadow-blue-200/60 hover:bg-white/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 xl:gap-4 xl:p-5"
+                className="action-motion group flex h-full min-h-28 items-start gap-3 rounded-2xl border border-white/90 bg-linear-to-br from-white/75 to-white/30 p-4 shadow-sm shadow-blue-200/60 hover:bg-white/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 xl:gap-4 xl:p-5"
               >
                 <span aria-hidden="true" className="grid size-12 shrink-0 place-items-center rounded-xl bg-blue-100/80 text-blue-600 shadow-sm shadow-blue-200/70 xl:size-14">
                   <Icon className="size-7" />
@@ -109,7 +109,7 @@ export default function HomeServices() {
 
         <div className="mt-9 flex items-center justify-center gap-5 sm:gap-6">
           <span aria-hidden="true" className="h-px w-36 bg-linear-to-l from-blue-500 to-transparent" />
-          <Link to="/services" className="type-action inline-flex min-h-12 shrink-0 items-center gap-3 rounded-full bg-[#102e78] px-5 text-white hover:bg-blue-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700">
+          <Link to="/services" className="action-motion type-action inline-flex min-h-12 shrink-0 items-center gap-3 primary-button px-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700">
             Explore Our Services <FiArrowRight aria-hidden="true" className="size-4" />
           </Link>
           <span aria-hidden="true" className="h-px w-36 bg-linear-to-r from-blue-500 to-transparent" />

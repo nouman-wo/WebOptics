@@ -20,7 +20,7 @@ const reviews = [
   },
 ]
 
-const controlClass = 'grid size-10 shrink-0 place-items-center rounded-full bg-white/80 text-[#102764] shadow-sm shadow-blue-200 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600'
+const controlClass = 'action-motion grid cursor-pointer size-10 shrink-0 place-items-center rounded-full bg-white/80 text-[#102764] shadow-sm shadow-blue-200 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600'
 
 function ReviewCard({ review, featured }) {
   return (
@@ -64,7 +64,7 @@ export default function HomeTestimonials() {
 
   return (
     <section aria-labelledby="home-testimonials-heading" className="about-section-background relative isolate overflow-hidden from-[#eef3fc] px-4 py-12 text-[#102764] sm:px-8 lg:py-16">
-      <SectionCornerCircles />
+      <SectionCornerCircles corners={['top-left', 'bottom-right']} />
 
       <div className="mx-auto max-w-7xl">
         <header className="mx-auto max-w-2xl text-center">
@@ -107,7 +107,7 @@ export default function HomeTestimonials() {
               aria-label={`Show testimonial by ${name}`}
               aria-pressed={index === activeIndex}
               onClick={() => setActiveIndex(index)}
-              className="group grid size-7 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-blue-600"
+              className="action-motion group grid size-7 cursor-pointer place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-blue-600"
             >
               <span aria-hidden="true" className="size-2.5 rounded-full bg-blue-200 group-aria-pressed:bg-blue-600" />
             </button>

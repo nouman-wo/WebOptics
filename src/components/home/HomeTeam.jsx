@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { FaGithub, FaLinkedin } from 'react-icons/fa'
-import { LuArrowRight, LuGlobe, LuSmile, LuTrophy, LuUsers } from 'react-icons/lu'
+import { LuArrowRight, LuGlobe } from 'react-icons/lu'
 import { homeHeroImage } from '../../app/siteAssets.js'
 
 const placeholderPortrait = `${import.meta.env.BASE_URL}images/team/placeholder-suit.jpg`
@@ -12,12 +12,6 @@ const members = [
   { name: 'Ali Raza', role: 'Backend Developer' },
   { name: 'Sara Ahmed', role: 'Frontend Developer' },
   { name: 'Usman Tariq', role: 'DevOps Engineer' },
-]
-
-const stats = [
-  { value: '90+', label: 'Projects Completed', Icon: LuUsers },
-  { value: '100+', label: 'Happy Clients', Icon: LuSmile },
-  { value: '5.0', label: 'Client Rating', Icon: LuTrophy },
 ]
 
 function TeamMemberCard({ name, role }) {
@@ -87,21 +81,12 @@ export default function HomeTeam() {
         </ul>
         <p className="mt-3 text-center text-sm text-[#526a98]">Team portraits are placeholders.</p>
 
-        <div className="mt-8 rounded-2xl bg-linear-to-r from-blue-100/45 to-blue-200/65 p-5 lg:flex lg:items-center lg:gap-6">
-          <ul className="grid flex-1 gap-4 sm:grid-cols-3">
-            {stats.map(({ value, label, Icon }) => (
-              <li key={label} className="flex items-center gap-3 sm:border-blue-400/50 sm:not-first:border-l sm:not-first:pl-4">
-                <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-xl bg-blue-100 text-blue-600">
-                  <Icon className="size-6" />
-                </span>
-                <div>
-                  <p className="text-2xl leading-none font-semibold tracking-tight">{value}</p>
-                  <p className="mt-1 text-sm text-[#465b84]">{label}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
-          <Link to="/contact" className="type-action mt-5 inline-flex min-h-11 shrink-0 items-center gap-3 rounded-full bg-linear-to-r from-blue-600 to-blue-900 px-5 text-white hover:from-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700 lg:mt-0">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 rounded-2xl bg-linear-to-r from-blue-100/45 to-blue-200/65 p-5 sm:px-7">
+          <div>
+            <h3 className="type-card-title">Want to work with us?</h3>
+            <p className="mt-1 text-sm text-[#465b84]">Tell us what you do and the kind of projects you’d like to work on.</p>
+          </div>
+          <Link to="/contact" className="action-motion type-action primary-button inline-flex min-h-11 shrink-0 items-center gap-3 px-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700">
             Join Our Team <LuArrowRight aria-hidden="true" className="size-4" />
           </Link>
         </div>

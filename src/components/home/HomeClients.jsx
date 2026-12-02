@@ -30,7 +30,7 @@ export function ClientNames({ startIndex = 0, compact = false }) {
   )
 }
 
-const arrowClass = 'grid size-9 shrink-0 cursor-pointer place-items-center rounded-full bg-blue-100/70 text-blue-700 hover:bg-blue-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600'
+const arrowClass = 'action-motion grid size-9 shrink-0 cursor-pointer place-items-center rounded-full bg-blue-100/70 text-blue-700 hover:bg-blue-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600'
 
 export default function HomeClients() {
   const [startIndex, setStartIndex] = useState(0)

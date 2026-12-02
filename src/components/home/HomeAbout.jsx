@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import {
   LuArrowRight, LuCodeXml, LuEye, LuGem, LuHandshake,
-  LuRocket, LuShieldCheck, LuTarget, LuUsers,
+  LuShieldCheck, LuTarget,
 } from 'react-icons/lu'
 
 const teamImage = `${import.meta.env.BASE_URL}images/home/whoWeAre.png`
@@ -11,11 +11,6 @@ const principles = [
   { title: 'Our Vision', description: 'Become a trusted software partner for businesses worldwide.', Icon: LuEye },
   { title: 'Our Values', description: 'Innovation, quality, collaboration, and care for the details.', Icon: LuGem },
   { title: 'Our Commitment', description: 'Stay focused on your goals from the first conversation onward.', Icon: LuShieldCheck },
-]
-
-const stats = [
-  { value: '90+', label: 'Projects Completed', Icon: LuRocket },
-  { value: '100+', label: 'Happy Clients', Icon: LuUsers },
 ]
 
 function AboutIcon({ Icon }) {
@@ -49,21 +44,10 @@ export default function HomeAbout() {
             <p className="type-lead mt-4 max-w-[44ch] text-[#465b84]">
               We’re a team of developers and designers who turn ideas into websites, applications, and custom software. We focus on quality, performance, and the outcomes that matter to your business.
             </p>
-            <ul className="mt-5 grid max-w-xl gap-3 min-[400px]:grid-cols-2">
-              {stats.map(({ value, label, Icon }) => (
-                <li key={label} className="flex items-center gap-3 rounded-2xl bg-white/60 p-3 shadow-sm shadow-blue-200">
-                  <AboutIcon Icon={Icon} />
-                  <div>
-                    <p className="text-3xl leading-none font-semibold tracking-tight">{value}</p>
-                    <p className="mt-1 text-sm leading-tight">{label}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
             <div className="mt-6 flex items-center gap-4">
               <Link
                 to="/who-we-are"
-                className="type-action inline-flex min-h-11 shrink-0 items-center gap-3 rounded-full bg-linear-to-r from-blue-600 to-blue-800 px-5 text-white hover:from-blue-700 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700"
+                className="action-motion type-action inline-flex min-h-11 shrink-0 items-center gap-3 primary-button px-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-700"
               >
                 Learn More <LuArrowRight aria-hidden="true" className="size-4" />
               </Link>
