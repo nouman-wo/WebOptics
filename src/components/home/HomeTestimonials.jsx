@@ -1,9 +1,12 @@
 import SectionCornerCircles from './SectionCornerCircles.jsx'
 import { useState } from 'react'
+import { motion, useReducedMotion } from 'framer-motion'
 import {
   LuCheck, LuChevronLeft, LuChevronRight, LuQuote, LuStar,
 } from 'react-icons/lu'
 import { ClientNames } from './HomeClients.jsx'
+import SectionReveal from './SectionReveal.jsx'
+import { sectionReveal as reveal } from './sectionReveal.js'
 
 const reviews = [
   {
@@ -22,11 +25,15 @@ const reviews = [
 
 const controlClass = 'action-motion grid cursor-pointer size-10 shrink-0 place-items-center rounded-full bg-white/80 text-[#102764] shadow-sm shadow-blue-200 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600'
 
-function ReviewCard({ review, featured }) {
+function ReviewCard({ review, featured, reduceMotion }) {
   return (
-    <figure className={featured
-      ? 'flex h-full flex-col rounded-3xl border border-blue-300 bg-white/75 p-5 shadow-lg shadow-blue-200/80 sm:p-6'
-      : 'hidden flex-col rounded-3xl border border-white bg-white/60 p-5 shadow-md shadow-blue-100 md:flex'}>
+    <motion.figure
+      layout={reduceMotion ? false : 'position'}
+      transition={{ layout: { duration: .45, ease: [.22, 1, .36, 1] } }}
+      className={`h-full flex-col rounded-3xl border p-5 motion-safe:transition-[background-color,border-color,box-shadow] motion-safe:duration-500 ${featured
+        ? 'flex border-blue-300 bg-white/75 shadow-lg shadow-blue-200/80'
+        : 'hidden border-white bg-white/60 shadow-md shadow-blue-100 md:flex'}`}
+    >
       <div className="flex items-start justify-between gap-2">
         <LuQuote aria-hidden="true" className={`${featured ? 'size-9 text-blue-500' : 'size-7 text-blue-400'} shrink-0 rotate-180 fill-current stroke-none`} />
         {featured && (
@@ -36,7 +43,7 @@ function ReviewCard({ review, featured }) {
           </span>
         )}
       </div>
-      <blockquote className={`mt-3 flex-1 ${featured ? 'text-base text-[#102764]' : 'text-sm text-[#465b84]'}`}>
+      <blockquote className={`mt-3 min-h-[4.5rem] flex-1 text-sm leading-relaxed ${featured ? 'text-[#102764]' : 'text-[#465b84]'}`}>
         {review.quote}
       </blockquote>
       <div role="img" aria-label="5 out of 5 stars" className="mt-4 flex gap-0.5 text-amber-400">
@@ -53,21 +60,29 @@ function ReviewCard({ review, featured }) {
           <p className="mt-0.5 text-sm text-[#465b84]">{review.role}, {review.company}</p>
         </div>
       </figcaption>
-    </figure>
+    </motion.figure>
   )
 }
 
 export default function HomeTestimonials() {
   const [activeIndex, setActiveIndex] = useState(0)
+  const reduceMotion = useReducedMotion()
   const previousIndex = (activeIndex + reviews.length - 1) % reviews.length
   const nextIndex = (activeIndex + 1) % reviews.length
+  const visibleReviews = [previousIndex, activeIndex, nextIndex]
+
+  function handleDragEnd(_, { offset, velocity }) {
+    const movement = offset.x + velocity.x * .12
+    if (Math.abs(movement) < 65) return
+    setActiveIndex(movement < 0 ? nextIndex : previousIndex)
+  }
 
   return (
     <section aria-labelledby="home-testimonials-heading" className="about-section-background relative isolate overflow-hidden from-[#eef3fc] px-4 py-12 text-[#102764] sm:px-8 lg:py-16">
       <SectionCornerCircles corners={['top-left', 'bottom-right']} />
 
       <div className="mx-auto max-w-7xl">
-        <header className="mx-auto max-w-2xl text-center">
+        <SectionReveal as="header" variants={reveal} custom={{ x: -18, y: 0 }} className="mx-auto max-w-2xl text-center">
           <div className="flex items-center justify-center gap-3 sm:gap-5">
             <span aria-hidden="true" className="h-px w-12 bg-linear-to-l from-blue-400 to-transparent sm:w-28" />
             <p className="type-label inline-flex shrink-0 items-center gap-2 rounded-full bg-blue-100/60 px-4 py-2 text-blue-700">
@@ -82,21 +97,28 @@ export default function HomeTestimonials() {
           <p className="type-lead mx-auto mt-2 max-w-[49ch] text-[#465b84]">
             Here’s what our clients have to say about working with WebOptics.
           </p>
-        </header>
+        </SectionReveal>
 
-        <div className="mt-7 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 sm:gap-4">
+        <SectionReveal variants={reveal} className="mt-7 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 sm:gap-4">
           <button type="button" aria-label="Previous testimonial" className={controlClass} onClick={() => setActiveIndex(previousIndex)}>
             <LuChevronLeft aria-hidden="true" className="size-5" />
           </button>
-          <div className="grid items-center gap-2.5 md:grid-cols-[1fr_1.45fr_1fr]">
-            <ReviewCard review={reviews[previousIndex]} featured={false} />
-            <ReviewCard review={reviews[activeIndex]} featured />
-            <ReviewCard review={reviews[nextIndex]} featured={false} />
-          </div>
+          <motion.div
+            drag="x"
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={reduceMotion ? 0 : .2}
+            dragMomentum={false}
+            onDragEnd={handleDragEnd}
+            className="grid touch-pan-y cursor-grab items-stretch gap-2.5 select-none active:cursor-grabbing md:grid-cols-3"
+          >
+            {visibleReviews.map((index) => (
+              <ReviewCard key={reviews[index].name} review={reviews[index]} featured={index === activeIndex} reduceMotion={reduceMotion} />
+            ))}
+          </motion.div>
           <button type="button" aria-label="Next testimonial" className={controlClass} onClick={() => setActiveIndex(nextIndex)}>
             <LuChevronRight aria-hidden="true" className="size-5" />
           </button>
-        </div>
+        </SectionReveal>
 
         <p role="status" className="sr-only">Testimonial {activeIndex + 1} of {reviews.length}, {reviews[activeIndex].name}</p>
         <div aria-label="Choose a testimonial" role="group" className="mt-4 flex justify-center">
@@ -114,10 +136,10 @@ export default function HomeTestimonials() {
           ))}
         </div>
 
-        <div className="mx-auto mt-6 max-w-6xl rounded-[2rem] border border-blue-200/70 bg-white/50 px-5 py-4 text-center">
+        <SectionReveal variants={reveal} className="mx-auto mt-6 max-w-6xl rounded-[2rem] border border-blue-200/70 bg-white/50 px-5 py-4 text-center">
           <p className="font-semibold">Trusted by <span className="text-blue-600">100+</span> Happy Clients</p>
           <div className="mt-3"><ClientNames /></div>
-        </div>
+        </SectionReveal>
       </div>
     </section>
   )

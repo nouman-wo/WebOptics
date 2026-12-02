@@ -1,8 +1,11 @@
+import { motion } from 'framer-motion'
 import SectionCornerCircles from './SectionCornerCircles.jsx'
 import {
   LuChartNoAxesCombined, LuGem, LuHandshake, LuHeadphones,
   LuLightbulb, LuRocket, LuShieldCheck, LuUsers,
 } from 'react-icons/lu'
+import SectionReveal from './SectionReveal.jsx'
+import { sectionReveal as reveal } from './sectionReveal.js'
 
 const laptopImage = `${import.meta.env.BASE_URL}images/home/laptop.png`
 
@@ -23,7 +26,7 @@ const callouts = [
 
 function FeatureIcon({ Icon }) {
   return (
-    <span aria-hidden="true" className="grid size-10 shrink-0 place-items-center rounded-xl bg-blue-100/80 text-blue-600">
+    <span aria-hidden="true" className="feature-card-icon grid size-10 shrink-0 place-items-center rounded-xl bg-blue-100/80 text-blue-600">
       <Icon className="size-5" />
     </span>
   )
@@ -62,40 +65,44 @@ export default function HomeWhyChooseUs() {
       <div className="mx-auto max-w-7xl">
         <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_1fr]">
           <div>
-            <p className="type-label flex items-center gap-2">
-              <span aria-hidden="true" className="size-2 rounded-full bg-blue-600" />
-              Why Choose Us
-              <span aria-hidden="true" className="ml-2 h-px w-12 bg-linear-to-r from-blue-400 to-transparent" />
-            </p>
-            <h2 id="home-why-heading" className="type-section mt-4">
-              Why Choose <span className="block text-blue-600">WebOptics?</span>
-            </h2>
-            <p className="type-lead mt-4 max-w-[40ch] text-[#465b84]">
-              We go beyond coding. Here’s how we help businesses build and grow online.
-            </p>
+            <SectionReveal as="header">
+              <motion.p variants={reveal} custom={{ y: -12 }} className="type-label flex items-center gap-2">
+                <span aria-hidden="true" className="size-2 rounded-full bg-blue-600" />
+                Why Choose Us
+                <span aria-hidden="true" className="ml-2 h-px w-12 bg-linear-to-r from-blue-400 to-transparent" />
+              </motion.p>
+              <motion.h2 id="home-why-heading" variants={reveal} custom={{ x: -22, y: 0, delay: .08 }} className="type-section mt-4">
+                Why Choose <span className="block text-blue-600">WebOptics?</span>
+              </motion.h2>
+              <motion.p variants={reveal} custom={{ x: 16, y: 0, delay: .16 }} className="type-lead mt-4 max-w-[40ch] text-[#465b84]">
+                We go beyond coding. Here’s how we help businesses build and grow online.
+              </motion.p>
+            </SectionReveal>
 
             <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
-              {reasons.map(({ title, description, Icon }) => (
-                <li key={title} className="flex items-start gap-3 rounded-xl bg-white/65 p-3 shadow-sm shadow-blue-100">
+              {reasons.map(({ title, description, Icon }, index) => (
+                <SectionReveal as="li" key={title} variants={reveal} custom={{ y: 18, delay: (index % 2) * .1 }} className="section-feature-card flex items-start gap-3 rounded-xl p-3">
                   <FeatureIcon Icon={Icon} />
                   <div>
                     <h3 className="type-card-title text-base">{title}</h3>
                     <p className="mt-1 text-sm leading-snug text-[#465b84]">{description}</p>
                   </div>
-                </li>
+                </SectionReveal>
               ))}
             </ul>
           </div>
-          <LaptopVisual />
+          <SectionReveal amount={.4} variants={reveal} custom={{ x: 24, y: 6 }}>
+            <LaptopVisual />
+          </SectionReveal>
         </div>
 
-        <div className="mt-8 flex items-center justify-center gap-4 border-y border-blue-200/75 py-5 text-center sm:gap-6 lg:mt-10">
+        <SectionReveal variants={reveal} className="mt-8 flex items-center justify-center gap-4 border-y border-blue-200/75 py-5 text-center sm:gap-6 lg:mt-10">
           <span aria-hidden="true" className="hidden h-px w-16 bg-linear-to-l from-blue-400 to-transparent sm:block" />
           <p className="text-xl leading-tight font-semibold tracking-tight sm:text-3xl">
             Clarity in code, <span className="text-blue-700">brilliance in design.</span>
           </p>
           <span aria-hidden="true" className="hidden h-px w-16 bg-linear-to-r from-blue-400 to-transparent sm:block" />
-        </div>
+        </SectionReveal>
       </div>
     </section>
   )

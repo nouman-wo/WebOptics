@@ -2,6 +2,8 @@ import { useState } from 'react'
 import { LuChevronLeft, LuChevronRight, LuGlobe, LuHeart, LuHexagon, LuLayers, LuShoppingBag, LuWorkflow } from 'react-icons/lu'
 import { ImpactStatItems } from './HomeImpact.jsx'
 import SectionCornerCircles from './SectionCornerCircles.jsx'
+import SectionReveal from './SectionReveal.jsx'
+import { sectionReveal as reveal } from './sectionReveal.js'
 
 const clients = [
   { name: 'TechVision', Icon: LuWorkflow },
@@ -43,7 +45,7 @@ export default function HomeClients() {
     <section aria-labelledby="home-clients-heading" className="about-section-background relative isolate overflow-hidden from-[#eef3fc] px-5 py-12 text-[#102764] sm:px-8 lg:py-16">
       <SectionCornerCircles />
       <div className="mx-auto max-w-7xl">
-        <header className="text-center">
+        <SectionReveal as="header" variants={reveal} custom={{ y: -14 }} className="text-center">
           <div className="flex items-center justify-center gap-3">
             <span aria-hidden="true" className="h-px w-14 bg-linear-to-l from-blue-400 to-transparent sm:w-24" />
             <p className="type-label inline-flex shrink-0 items-center gap-2 rounded-full bg-white/65 px-4 py-1.5 text-blue-700">
@@ -53,21 +55,21 @@ export default function HomeClients() {
           </div>
           <h2 id="home-clients-heading" className="type-section mt-3">Our Happy <span className="text-blue-600">Clients</span></h2>
           <p className="type-lead mt-2 text-[#465b84]">Trusted by businesses and startups worldwide.</p>
-        </header>
+        </SectionReveal>
 
         <dl className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
-          <ImpactStatItems renderStat={({ label, value, Icon }) => (
-            <div key={label} className="relative flex min-h-20 flex-col justify-center rounded-2xl border border-white/80 bg-white/65 py-3 pr-2 pl-12 shadow-sm shadow-blue-200/60 first:order-1 nth-2:order-0 nth-[n+3]:order-2 lg:pl-16">
+          <ImpactStatItems renderStat={({ label, value, Icon }, index) => (
+            <SectionReveal key={label} variants={reveal} custom={{ y: 20, delay: index * .08 }} className="relative flex min-h-20 flex-col justify-center rounded-2xl border border-white/80 bg-white/65 py-3 pr-2 pl-12 shadow-sm shadow-blue-200/60 first:order-1 nth-2:order-0 nth-[n+3]:order-2 lg:pl-16">
               <dt className="mt-1 text-xs text-[#465b84] sm:text-sm">{label}</dt>
               <dd className="order-first text-xl leading-none font-semibold tabular-nums sm:text-2xl">
                 <Icon aria-hidden="true" className="absolute top-1/2 left-3 size-8 -translate-y-1/2 rounded-full bg-blue-100 p-1.5 text-blue-600 lg:left-4 lg:size-10 lg:p-2" />
                 {value}
               </dd>
-            </div>
+            </SectionReveal>
           )} />
         </dl>
 
-        <div className="mt-5 flex items-center gap-2 rounded-full border border-white/80 bg-white/65 px-3 py-4 sm:gap-4">
+        <SectionReveal variants={reveal} className="mt-5 flex items-center gap-2 rounded-full border border-white/80 bg-white/65 px-3 py-4 sm:gap-4">
           <button type="button" aria-label="Previous client" className={arrowClass} onClick={() => moveClients(-1)}>
             <LuChevronLeft aria-hidden="true" className="size-5" />
           </button>
@@ -76,7 +78,7 @@ export default function HomeClients() {
             <LuChevronRight aria-hidden="true" className="size-5" />
           </button>
           <span role="status" className="sr-only">First client shown: {clients[startIndex].name}</span>
-        </div>
+        </SectionReveal>
       </div>
     </section>
   )

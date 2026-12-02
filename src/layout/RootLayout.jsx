@@ -2,6 +2,7 @@ import { Suspense } from 'react'
 import { Outlet, useMatch } from 'react-router-dom'
 import SiteHeader from '../components/navigation/SiteHeader.jsx'
 import SiteFooter from '../components/navigation/SiteFooter.jsx'
+import AnimatedSiteFooter from '../components/navigation/AnimatedSiteFooter.jsx'
 
 export default function RootLayout() {
   const isHome = Boolean(useMatch('/'))
@@ -18,6 +19,7 @@ export default function RootLayout() {
         </main>
       </div>
       <SiteFooter />
+      <AnimatedSiteFooter />
     </div>
   )
 }

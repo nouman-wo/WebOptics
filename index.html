@@ -4,6 +4,27 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (() => {
+        const homePath = new URL('%BASE_URL%', location.href).pathname
+        const navigation = performance.getEntriesByType('navigation')[0]
+        if (location.pathname !== homePath || navigation?.type !== 'reload') return
+
+        const previousRestoration = history.scrollRestoration
+        history.scrollRestoration = 'manual'
+
+        if (location.hash) {
+          history.replaceState(history.state, '', location.pathname + location.search)
+        }
+        window.scrollTo(0, 0)
+
+        window.addEventListener('load', () => {
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            history.scrollRestoration = previousRestoration
+          }))
+        }, { once: true })
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
