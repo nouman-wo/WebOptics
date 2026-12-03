@@ -8,20 +8,7 @@ import { ClientNames } from './HomeClients.jsx'
 import SectionReveal from './SectionReveal.jsx'
 import { sectionReveal as reveal } from './sectionReveal.js'
 
-const reviews = [
-  {
-    name: 'Sara Khan', role: 'Founder', company: 'DreamStore', initials: 'SK',
-    quote: 'Working with WebOptics was a fantastic experience. They delivered our project on time with excellent quality. Highly recommended!',
-  },
-  {
-    name: 'Usman Tariq', role: 'COO', company: 'NextGen', initials: 'UT',
-    quote: 'Highly professional team with great communication. WebOptics helped us grow our business online.',
-  },
-  {
-    name: 'Ahmed Raza', role: 'CEO', company: 'TechVision', initials: 'AR',
-    quote: 'WebOptics delivered our website beyond expectations. The team is professional, responsive, and truly understands our needs.',
-  },
-]
+import { reviews } from './clientReviews.js'
 
 const controlClass = 'action-motion grid cursor-pointer size-10 shrink-0 place-items-center rounded-full bg-white/80 text-[#102764] shadow-sm shadow-blue-200 hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600'
 

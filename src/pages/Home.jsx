@@ -1,12 +1,16 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import HomeHero from '../components/home/HomeHero.jsx'
-import HomeServices from '../components/home/HomeServices.jsx'
+// import HomeBrandHero from '../components/home/HomeBrandHero.jsx'
+import ServicesStack from '../components/services/ServicesStack.jsx'
+// import HomeServices from '../components/home/HomeServices.jsx'
 import HomeAbout from '../components/home/HomeAbout.jsx'
 import HomeWhyChooseUs from '../components/home/HomeWhyChooseUs.jsx'
 import HomeTeam from '../components/home/HomeTeam.jsx'
-import HomeTestimonials from '../components/home/HomeTestimonials.jsx'
-import HomeImpact from '../components/home/HomeImpact.jsx'
+// import HomeTestimonials from '../components/home/HomeTestimonials.jsx'
+import ScrollTestimonials from '../components/home/ScrollTestimonials.jsx'
+// import HomeImpact from '../components/home/HomeImpact.jsx'
+import ScrollStats from '../components/home/ScrollStats.jsx'
 import HomeCta from '../components/home/HomeCta.jsx'
 import HomeFaq from '../components/home/HomeFaq.jsx'
 import HomeClients from '../components/home/HomeClients.jsx'
@@ -25,12 +29,16 @@ export default function Home() {
   return (
     <>
       <HomeHero />
-      <HomeServices />
+      {/* <HomeBrandHero /> */}
+      <ServicesStack />
+      {/* <HomeServices /> */}
       <HomeAbout />
       <HomeWhyChooseUs />
       <HomeTeam />
-      <HomeTestimonials />
-      <HomeImpact />
+      {/* <HomeTestimonials /> */}
+      <ScrollTestimonials />
+      {/* <HomeImpact /> */}
+      <ScrollStats />
       <HomeCta />
       <HomeFaq />
       <HomeClients />

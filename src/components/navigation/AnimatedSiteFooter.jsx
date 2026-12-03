@@ -115,7 +115,7 @@ export default function AnimatedSiteFooter() {
         </SectionReveal>
       </div>
 
-      <div className="overflow-hidden border-t border-blue-200/10 bg-gradient-to-b from-blue-900/10 to-transparent px-3 sm:px-8" aria-hidden="true">
+      <div className="overflow-hidden  cursor-pointer px-3 sm:px-8" aria-hidden="true">
         <motion.div
           initial={reduceMotion ? false : 'hidden'}
           animate={reduceMotion ? 'visible' : undefined}
