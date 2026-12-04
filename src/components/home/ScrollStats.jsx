@@ -3,6 +3,7 @@ import { motion, useMotionValue, useReducedMotion, useScroll, useTransform } fro
 import { LuLayers, LuUsersRound } from 'react-icons/lu'
 import { siteLogo } from '../../app/siteAssets.js'
 import { ImpactStatItems } from './HomeImpact.jsx'
+import { headerContainer, headingReveal, subheadingReveal } from './sectionReveal.js'
 
 const shortViewport = window.matchMedia('(max-height: 550px)')
 function subscribeViewport(listener) {
@@ -78,14 +79,20 @@ export default function ScrollStats() {
     <section ref={section} aria-labelledby="scroll-stats-title" className={animated ? 'h-[380svh]' : ''}>
       <div className={`about-section-background home-section-spacing isolate flex flex-col items-center gap-3 overflow-hidden text-[#102764] ${animated ? 'sticky top-0 h-svh' : 'relative'}`}>
         <div aria-hidden="true" className="absolute top-5 left-5 -z-10 h-14 w-24 bg-[radial-gradient(circle,#9dc2ff_1px,transparent_1.5px)] bg-size-[14px_14px]" />
-        <header className="text-center">
-          <h2 id="scroll-stats-title" className="type-section">
+        <motion.header
+          initial={reducedMotion ? false : 'hidden'}
+          whileInView="visible"
+          viewport={{ once: true, amount: .65 }}
+          variants={headerContainer}
+          className="text-center"
+        >
+          <motion.h2 id="scroll-stats-title" variants={headingReveal} className="type-section">
             Trusted by Teams<br /><span className="text-blue-600">Worldwide</span>
-          </h2>
-          <p className="type-lead mx-auto mt-3 max-w-[42ch]">
+          </motion.h2>
+          <motion.p variants={subheadingReveal} className="type-lead mx-auto mt-3 max-w-[42ch]">
             Helping businesses design, build, and grow their digital products.
-          </p>
-        </header>
+          </motion.p>
+        </motion.header>
         <ul className={animated ? 'grid w-full flex-1 place-items-center' : 'grid w-full max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-3'}>
           <ImpactStatItems renderStat={renderCard} />
           {additionalStats.map((stat, index) => renderCard(stat, index + 4))}

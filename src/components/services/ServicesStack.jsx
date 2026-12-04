@@ -3,6 +3,7 @@ import { FiArrowUpRight, FiCode, FiHeadphones, FiLayout, FiSearch, FiShoppingCar
 import { LuPuzzle, LuRefreshCw, LuTrendingUp } from 'react-icons/lu'
 import { Link } from 'react-router-dom'
 import SectionReveal from '../home/SectionReveal.jsx'
+import { eyebrowReveal, headerContainer, headingReveal, subheadingReveal } from '../home/sectionReveal.js'
 
 const imagePath = (name) => `${import.meta.env.BASE_URL}images/home/${name}`
 
@@ -22,12 +23,12 @@ export default function ServicesStack() {
   const reduceMotion = useReducedMotion()
 
   return (
-    <section aria-labelledby="services-stack-heading" className="about-section-background home-section-spacing relative isolate overflow-clip text-[#102764]">
+    <section id="services" aria-labelledby="services-stack-heading" className="about-section-background home-section-spacing relative isolate overflow-clip text-[#102764]">
       <div className="mx-auto max-w-6xl">
-        <SectionReveal as="header" className="mx-auto mb-10 max-w-2xl text-center">
-          <p className="type-label text-blue-700">Made to Work Together</p>
-          <h2 id="services-stack-heading" className="type-section mt-3">One partner. <span className="text-blue-600">Every next step.</span></h2>
-          <p className="type-lead mx-auto mt-3 max-w-[46ch]">Scroll through the capabilities that help turn your goals into dependable digital products.</p>
+        <SectionReveal as="header" amount={.35} variants={headerContainer} className="mx-auto mb-10 max-w-2xl text-center">
+          <motion.p variants={eyebrowReveal} className="type-label text-blue-700">Made to Work Together</motion.p>
+          <motion.h2 id="services-stack-heading" variants={headingReveal} className="type-section mt-3">One partner. <span className="text-blue-600">Every next step.</span></motion.h2>
+          <motion.p variants={subheadingReveal} className="type-lead mx-auto mt-3 max-w-[46ch]">Scroll through the capabilities that help turn your goals into dependable digital products.</motion.p>
         </SectionReveal>
 
         <ol className="space-y-5">

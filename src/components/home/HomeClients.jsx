@@ -1,9 +1,10 @@
 import { useState } from 'react'
+import { motion } from 'framer-motion'
 import { LuChevronLeft, LuChevronRight, LuGlobe, LuHeart, LuHexagon, LuLayers, LuShoppingBag, LuWorkflow } from 'react-icons/lu'
 import { ImpactStatItems } from './HomeImpact.jsx'
 import SectionCornerCircles from './SectionCornerCircles.jsx'
 import SectionReveal from './SectionReveal.jsx'
-import { sectionReveal as reveal } from './sectionReveal.js'
+import { eyebrowReveal, headerContainer, headingReveal, sectionReveal as reveal, subheadingReveal } from './sectionReveal.js'
 
 const clients = [
   { name: 'TechVision', Icon: LuWorkflow },
@@ -45,16 +46,16 @@ export default function HomeClients() {
     <section aria-labelledby="home-clients-heading" className="about-section-background home-section-spacing relative isolate overflow-hidden from-[#eef3fc] text-[#102764]">
       <SectionCornerCircles />
       <div className="mx-auto max-w-7xl">
-        <SectionReveal as="header" variants={reveal} custom={{ y: -14 }} className="text-center">
-          <div className="flex items-center justify-center gap-3">
+        <SectionReveal as="header" amount={.35} variants={headerContainer} className="text-center">
+          <motion.div variants={eyebrowReveal} className="flex items-center justify-center gap-3">
             <span aria-hidden="true" className="h-px w-14 bg-linear-to-l from-blue-400 to-transparent sm:w-24" />
             <p className="type-label inline-flex shrink-0 items-center gap-2 rounded-full bg-white/65 px-4 py-1.5 text-blue-700">
               <LuHeart aria-hidden="true" className="size-4 fill-current" /> Our Clients
             </p>
             <span aria-hidden="true" className="h-px w-14 bg-linear-to-r from-blue-400 to-transparent sm:w-24" />
-          </div>
-          <h2 id="home-clients-heading" className="type-section mt-3">Our Happy <span className="text-blue-600">Clients</span></h2>
-          <p className="type-lead mt-3">Trusted by businesses and startups worldwide.</p>
+          </motion.div>
+          <motion.h2 id="home-clients-heading" variants={headingReveal} className="type-section mt-3">Our Happy <span className="text-blue-600">Clients</span></motion.h2>
+          <motion.p variants={subheadingReveal} className="type-lead mt-3">Trusted by businesses and startups worldwide.</motion.p>
         </SectionReveal>
 
         <dl className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">

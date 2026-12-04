@@ -25,7 +25,8 @@ export default function Home() {
     if (!hash) return
 
     const target = document.getElementById(hash.slice(1))
-    target?.scrollIntoView()
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    target?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
     target?.focus({ preventScroll: true })
   }, [hash, key])
 
@@ -34,7 +35,7 @@ export default function Home() {
       <HomeHero />
       {/* <HomeBrandHero /> */}
       <ServicesStack />
-      <FeaturedProjects />
+      {/* <FeaturedProjects /> */}
       {/* <HomeServices /> */}
       <HomeAbout />
       <HomeWhyChooseUs />
@@ -46,9 +47,12 @@ export default function Home() {
       {/* <HomeImpact /> */}
       <ScrollStats />
       {/* <HomeCta /> */}
-      <HomeFaq />
+            <FeaturedProjects />
+
       {/* <HomeClients /> */}
       <HomeClientsSpiral />
+            <HomeFaq />
+
     </>
   )
 }

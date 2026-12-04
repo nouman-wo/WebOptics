@@ -4,6 +4,8 @@ import { LuStar } from 'react-icons/lu'
 import { reviews } from './clientReviews.js'
 
 import SectionCornerCircles from './SectionCornerCircles.jsx'
+import SectionReveal from './SectionReveal.jsx'
+import { eyebrowReveal, headerContainer, headingReveal } from './sectionReveal.js'
 
 const scrollReviews = [
   ...reviews,
@@ -70,12 +72,15 @@ export default function ScrollTestimonials() {
     <section aria-labelledby="scroll-reviews-title" className="about-section-background home-section-spacing relative isolate text-[#102764]">
       <SectionCornerCircles corners={['top-left', 'bottom-right']} />
       <div className="relative mx-auto grid max-w-7xl auto-rows-fr grid-rows-[auto] gap-y-4 md:grid-rows-none md:grid-cols-[1fr_.85fr_1fr] md:gap-x-6 lg:gap-x-10">
-        <header className="mb-4 self-start text-center md:sticky md:top-[20svh] md:col-start-2 md:row-span-3 md:row-start-1">
-          <p className="type-label text-blue-700">Reviews</p>
-          <h2 id="scroll-reviews-title" className="type-section mt-3">
+        <SectionReveal as="header" amount={.35} variants={headerContainer} className="mb-4 self-start text-center md:sticky md:top-[20svh] md:col-start-2 md:row-span-3 md:row-start-1">
+          <motion.p variants={eyebrowReveal} className="inline-flex items-center gap-2.5 rounded-full bg-white/80 px-5 py-2 text-sm font-semibold tracking-wide text-blue-700 shadow-xs shadow-blue-200/60 sm:text-base">
+            <span aria-hidden="true" className="size-2.5 rounded-full bg-blue-600" />
+            Reviews
+          </motion.p>
+          <motion.h2 id="scroll-reviews-title" variants={headingReveal} className="type-section mt-3">
             Hear from <span className="block text-blue-600">our clients</span>
-          </h2>
-        </header>
+          </motion.h2>
+        </SectionReveal>
         {scrollReviews.map((review, index) => <ClientQuote key={review.service ?? review.name} review={review} index={index} />)}
       </div>
     </section>

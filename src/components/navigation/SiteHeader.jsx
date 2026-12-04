@@ -1,11 +1,17 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useIsPresent, useReducedMotion } from 'framer-motion'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { LuArrowUpRight } from 'react-icons/lu'
 import { siteLogo } from '../../app/siteAssets.js'
-import { siteRoutes } from '../../app/siteRoutes.js'
 
-const links = siteRoutes.filter(({ navigation, path }) => navigation === 'header' && path !== '/contact')
+const navItems = [
+  { id: 'home', path: '/', label: 'Home' },
+  { id: 'who-we-are', path: '/#who-we-are', label: 'Who We Are' },
+  { id: 'services', path: '/#services', label: 'Services' },
+  { id: 'projects', path: '/#projects', label: 'Projects' },
+  { id: 'approach', path: '/#approach', label: 'Approach' },
+  { id: 'team', path: '/#team', label: 'Team' },
+]
 const focusRing = 'focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-sky-200'
 const MotionLink = motion.create(Link)
 const easing = [.22, 1, .36, 1]
@@ -22,8 +28,35 @@ const entrance = {
 
 export default function SiteHeader({ overlay }) {
   const { key, pathname } = useLocation()
+  const navigate = useNavigate()
   const reduceMotion = useReducedMotion()
+  const [activeId, setActiveId] = useState('home')
   const reveal = { initial: reduceMotion ? false : 'hidden', animate: 'visible', variants: entrance }
+
+  function scrollToSection(event, item, afterScroll) {
+    event.preventDefault()
+    setActiveId(item.id)
+    afterScroll?.()
+
+    if (pathname !== '/') {
+      navigate(item.id === 'home' ? '/' : `/#${item.id}`)
+      return
+    }
+
+    if (item.id === 'home') {
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })
+      if (window.location.hash) {
+        window.history.replaceState(null, '', '/')
+      }
+      return
+    }
+
+    const target = document.getElementById(item.id)
+    if (target) {
+      target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
+      window.history.replaceState(null, '', `/#${item.id}`)
+    }
+  }
 
   return (
     <header className={`z-30 px-5 text-white sm:px-8 lg:px-[4.25%] ${overlay ? 'absolute inset-x-0 top-0' : 'relative bg-[#080e22]'}`}>
@@ -42,7 +75,12 @@ export default function SiteHeader({ overlay }) {
           </Link>
         </motion.div>
 
-        <DesktopNav pathname={pathname} reduceMotion={reduceMotion} reveal={reveal} />
+        <DesktopNav
+          activeId={pathname === '/' ? activeId : null}
+          onNavigateSection={scrollToSection}
+          reduceMotion={reduceMotion}
+          reveal={reveal}
+        />
 
         <motion.div {...reveal} custom={.24} className="flex items-center gap-2 justify-self-end">
           <MotionLink
@@ -58,41 +96,44 @@ export default function SiteHeader({ overlay }) {
               <LuArrowUpRight aria-hidden="true" className="absolute size-4 -translate-x-5 translate-y-5 transition-transform duration-300 motion-safe:group-hover:translate-0 motion-reduce:hidden" />
             </span>
           </MotionLink>
-          <div className="lg:hidden"><SiteMenu key={key} reduceMotion={reduceMotion} /></div>
+          <div className="lg:hidden">
+            <SiteMenu key={key} activeId={pathname === '/' ? activeId : null} onNavigateSection={scrollToSection} reduceMotion={reduceMotion} />
+          </div>
         </motion.div>
       </div>
     </header>
   )
 }
 
-function DesktopNav({ pathname, reduceMotion, reveal }) {
-  const [hoveredPath, setHoveredPath] = useState(null)
-  const [focusedPath, setFocusedPath] = useState(null)
-  const highlightedPath = hoveredPath ?? focusedPath ?? pathname
+function DesktopNav({ activeId, onNavigateSection, reduceMotion, reveal }) {
+  const [hoveredId, setHoveredId] = useState(null)
+  const [focusedId, setFocusedId] = useState(null)
+  const highlightedId = hoveredId ?? focusedId ?? activeId
 
   return (
     <nav
       aria-label="Main navigation"
       className="hidden rounded-full border border-white/12 bg-[#101831] p-1 shadow-inner shadow-black/20 lg:block"
-      onPointerLeave={() => setHoveredPath(null)}
+      onPointerLeave={() => setHoveredId(null)}
     >
       <ul className="flex items-center gap-0.5 xl:gap-1">
-        {links.map(({ path, label }, index) => (
+        {navItems.map((item, index) => (
           <motion.li
-            key={path}
+            key={item.id}
             {...reveal}
             custom={.06 + index * .045}
-            onHoverStart={() => setHoveredPath(path)}
-            onHoverEnd={() => setHoveredPath((current) => current === path ? null : current)}
+            onHoverStart={() => setHoveredId(item.id)}
+            onHoverEnd={() => setHoveredId((current) => current === item.id ? null : current)}
           >
-            <NavLink
-              to={path}
-              end={path === '/'}
-              onFocus={() => setFocusedPath(path)}
-              onBlur={() => setFocusedPath(null)}
-              className={`relative isolate block rounded-full px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors xl:px-3.5 ${highlightedPath === path ? 'text-white' : 'text-slate-300'} ${focusRing}`}
+            <a
+              href={item.path}
+              onClick={(event) => onNavigateSection(event, item)}
+              onFocus={() => setFocusedId(item.id)}
+              onBlur={() => setFocusedId(null)}
+              aria-current={activeId === item.id ? 'page' : undefined}
+              className={`relative isolate block rounded-full px-3 py-2 text-sm font-medium whitespace-nowrap transition-colors xl:px-3.5 ${highlightedId === item.id ? 'text-white' : 'text-slate-300'} ${focusRing}`}
             >
-              {highlightedPath === path && (
+              {highlightedId === item.id && (
                 <motion.span
                   aria-hidden="true"
                   layoutId={reduceMotion ? undefined : 'weboptics-nav-highlight'}
@@ -100,8 +141,8 @@ function DesktopNav({ pathname, reduceMotion, reveal }) {
                   className="pointer-events-none absolute inset-0 -z-10 rounded-full border border-[#a9c3ff]/20 bg-linear-to-b from-[#2c406e] to-[#202d4c]"
                 />
               )}
-              {label}
-            </NavLink>
+              {item.label}
+            </a>
           </motion.li>
         ))}
       </ul>
@@ -109,7 +150,7 @@ function DesktopNav({ pathname, reduceMotion, reveal }) {
   )
 }
 
-function SiteMenu({ reduceMotion }) {
+function SiteMenu({ activeId, onNavigateSection, reduceMotion }) {
   const [open, setOpen] = useState(false)
   const menu = useRef(null)
   const trigger = useRef(null)
@@ -157,14 +198,21 @@ function SiteMenu({ reduceMotion }) {
       </motion.button>
       <div id="site-menu-links">
         <AnimatePresence>
-          {open && <MobileNav reduceMotion={reduceMotion} onNavigate={() => setOpen(false)} />}
+          {open && (
+            <MobileNav
+              activeId={activeId}
+              onNavigateSection={onNavigateSection}
+              reduceMotion={reduceMotion}
+              onNavigate={() => setOpen(false)}
+            />
+          )}
         </AnimatePresence>
       </div>
     </div>
   )
 }
 
-function MobileNav({ reduceMotion, onNavigate }) {
+function MobileNav({ activeId, onNavigateSection, reduceMotion, onNavigate }) {
   const present = useIsPresent()
 
   return (
@@ -178,17 +226,22 @@ function MobileNav({ reduceMotion, onNavigate }) {
       className="absolute top-full right-0 mt-3 w-58 origin-top-right rounded-2xl border border-[#a9c3ff]/25 bg-[#101831] p-2 shadow-2xl shadow-black/35"
     >
       <ul>
-        {links.map(({ path, label }, index) => (
+        {navItems.map((item, index) => (
           <motion.li
-            key={path}
+            key={item.id}
             initial={reduceMotion ? false : { opacity: 0, x: 8 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: reduceMotion ? 0 : .28, delay: reduceMotion ? 0 : .025 * index, ease: easing }}
           >
-            <NavLink to={path} end={path === '/'} onClick={onNavigate} className={`flex min-h-10 items-center justify-between gap-3 rounded-xl px-3 text-sm text-slate-200 hover:bg-white/8 aria-[current=page]:bg-[#a9c3ff]/15 aria-[current=page]:text-white ${focusRing}`}>
-              {label}
+            <a
+              href={item.path}
+              onClick={(event) => onNavigateSection(event, item, onNavigate)}
+              aria-current={activeId === item.id ? 'page' : undefined}
+              className={`flex min-h-10 items-center justify-between gap-3 rounded-xl px-3 text-sm text-slate-200 hover:bg-white/8 aria-[current=page]:bg-[#a9c3ff]/15 aria-[current=page]:text-white ${focusRing}`}
+            >
+              {item.label}
               <LuArrowUpRight aria-hidden="true" className="size-3.5 text-[#a9c3ff]" />
-            </NavLink>
+            </a>
           </motion.li>
         ))}
       </ul>

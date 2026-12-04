@@ -1,6 +1,8 @@
 import { useRef, useState } from 'react'
 import { motion, useInView, useMotionValueEvent, useReducedMotion, useScroll } from 'framer-motion'
 import { FaGithub, FaLinkedin } from 'react-icons/fa'
+import SectionReveal from './SectionReveal.jsx'
+import { headerContainer, headingReveal, subheadingReveal } from './sectionReveal.js'
 import { teamMembers } from './teamMembers.js'
 
 
@@ -62,12 +64,12 @@ export default function TeamCarousel({ children }) {
     <div className="relative" style={{ '--team-scroll-distance': reducedMotion ? '0px' : `${slides.length * 28}svh` }}>
       <div ref={scrollTrack} aria-hidden="true" className="pointer-events-none absolute top-0 h-(--team-scroll-distance) w-px" />
       <div className={reducedMotion ? undefined : 'sticky top-0'}>
-        <section ref={section} aria-labelledby="team-carousel-title" className="about-section-background home-section-spacing relative isolate flex flex-col text-[#102764]">
+        <section id="team" ref={section} aria-labelledby="team-carousel-title" className="about-section-background home-section-spacing relative isolate flex flex-col text-[#102764]">
           <span aria-hidden="true" className="pointer-events-none absolute top-24 left-5 -z-10 h-14 w-20 bg-[radial-gradient(circle,#9dc2ff_1px,transparent_1.5px)] bg-size-[14px_14px]" />
-          <header className="relative z-10 mx-auto max-w-2xl text-center">
-            <h2 id="team-carousel-title" className="type-section">Behind the <span className="text-blue-600">work</span></h2>
-            <p className="type-lead mx-auto mt-3 max-w-[46ch]">Explore the people behind our design, development, and infrastructure.</p>
-          </header>
+          <SectionReveal as="header" amount={.35} variants={headerContainer} className="relative z-10 mx-auto max-w-2xl text-center">
+            <motion.h2 id="team-carousel-title" variants={headingReveal} className="type-section">Behind the <span className="text-blue-600">work</span></motion.h2>
+            <motion.p variants={subheadingReveal} className="type-lead mx-auto mt-3 max-w-[46ch]">Explore the people behind our design, development, and infrastructure.</motion.p>
+          </SectionReveal>
           <div className="relative mx-auto mt-8 w-full max-w-6xl">
             {reducedMotion ? (
               <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{slides.map(member => <TeamCard key={member.title} member={member} />)}</ul>

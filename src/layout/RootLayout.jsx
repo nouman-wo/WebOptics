@@ -1,6 +1,7 @@
 import { Suspense } from 'react'
 import { Outlet, useMatch } from 'react-router-dom'
 import SiteHeader from '../components/navigation/SiteHeader.jsx'
+import ScrollToTopProgress from '../components/navigation/ScrollToTopProgress.jsx'
 // import SiteFooter from '../components/navigation/SiteFooter.jsx'
 import AnimatedSiteFooter from '../components/navigation/AnimatedSiteFooter.jsx'
 
@@ -20,6 +21,7 @@ export default function RootLayout() {
       </div>
       {/* <SiteFooter /> */}
       <AnimatedSiteFooter />
+      <ScrollToTopProgress />
     </div>
   )
 }

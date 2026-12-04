@@ -17,7 +17,7 @@ import {
 import InfiniteSpiral from '../ui/InfiniteSpiral.jsx'
 import SectionCornerCircles from './SectionCornerCircles.jsx'
 import SectionReveal from './SectionReveal.jsx'
-import { sectionReveal as reveal } from './sectionReveal.js'
+import { eyebrowReveal, headerContainer, headingReveal, sectionReveal as reveal, subheadingReveal } from './sectionReveal.js'
 
 const baseUrl = import.meta.env.BASE_URL
 
@@ -159,8 +159,8 @@ export default function HomeClientsSpiral() {
 
         <div className="mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-12">
           <div className="min-w-0">
-            <SectionReveal as="header" variants={reveal} custom={{ y: -14 }}>
-              <div className="flex items-center gap-3">
+            <SectionReveal as="header" amount={.35} variants={headerContainer}>
+              <motion.div variants={eyebrowReveal} className="flex items-center gap-3">
                 <p className="type-label inline-flex shrink-0 items-center gap-2 rounded-full bg-white/75 px-4 py-1.5 text-blue-700 shadow-xs shadow-blue-200/50">
                   <LuHeart aria-hidden="true" className="size-4 fill-current" />
                   Client Showcase
@@ -169,16 +169,16 @@ export default function HomeClientsSpiral() {
                   aria-hidden="true"
                   className="h-px max-w-28 flex-1 bg-linear-to-r from-blue-400/80 to-transparent"
                 />
-              </div>
+              </motion.div>
 
-              <h2 id="home-clients-spiral-heading" className="type-section mt-3">
+              <motion.h2 id="home-clients-spiral-heading" variants={headingReveal} className="type-section mt-3">
                 Brands Growing With <span className="text-blue-600">WebOptics</span>
-              </h2>
+              </motion.h2>
 
-              <p className="type-lead mt-3 max-w-[46ch]">
+              <motion.p variants={subheadingReveal} className="type-lead mt-3 max-w-[46ch]">
                 Scroll through our interactive 3D spiral of client work across web design,
                 e-commerce, SEO, and custom engineering.
-              </p>
+              </motion.p>
             </SectionReveal>
 
             <SectionReveal variants={reveal} custom={{ y: 18, delay: 0.1 }} className="mt-6">
