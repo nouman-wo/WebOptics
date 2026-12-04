@@ -9,7 +9,6 @@ import {
   LuShieldCheck,
   LuUsers,
 } from 'react-icons/lu'
-import SectionCornerCircles from './SectionCornerCircles.jsx'
 import SectionReveal from './SectionReveal.jsx'
 import {
   eyebrowReveal,
@@ -89,9 +88,12 @@ export default function HomeWhyChooseUs() {
     <section
       id="approach"
       aria-labelledby="home-why-heading"
-      className="about-section-background home-section-spacing relative isolate overflow-x-clip text-[#102764]"
+      className="home-section-spacing relative isolate overflow-x-clip bg-white text-[#102764]"
     >
-      <SectionCornerCircles corners={['top-right', 'bottom-left']} />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-10 left-6 -z-10 h-20 w-28 bg-[radial-gradient(circle,#9dc2ff_1.5px,transparent_2px)] bg-size-[16px_16px]"
+      />
 
       <div className="mx-auto max-w-7xl">
         <SectionReveal
@@ -103,7 +105,7 @@ export default function HomeWhyChooseUs() {
           <div>
             <motion.p
               variants={eyebrowReveal}
-              className="type-label inline-flex items-center gap-2 rounded-full bg-white/75 px-4 py-1.5 text-blue-700 shadow-xs shadow-blue-200/50"
+              className="type-label inline-flex items-center gap-2 rounded-full border border-blue-200/70 bg-blue-50/90 px-4 py-1.5 text-blue-700"
             >
               <span aria-hidden="true" className="size-2 rounded-full bg-blue-600" />
               Why Choose Us

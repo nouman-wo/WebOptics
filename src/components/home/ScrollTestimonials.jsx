@@ -3,7 +3,6 @@ import { motion, useReducedMotion, useScroll, useSpring, useTransform } from 'fr
 import { LuStar } from 'react-icons/lu'
 import { reviews } from './clientReviews.js'
 
-import SectionCornerCircles from './SectionCornerCircles.jsx'
 import SectionReveal from './SectionReveal.jsx'
 import { eyebrowReveal, headerContainer, headingReveal } from './sectionReveal.js'
 
@@ -69,8 +68,8 @@ function ClientQuote({ review, index }) {
 
 export default function ScrollTestimonials() {
   return (
-    <section aria-labelledby="scroll-reviews-title" className="about-section-background home-section-spacing relative isolate text-[#102764]">
-      <SectionCornerCircles corners={['top-left', 'bottom-right']} />
+    <section aria-labelledby="scroll-reviews-title" className="home-section-spacing relative isolate bg-white text-[#102764]">
+      <span aria-hidden="true" className="pointer-events-none absolute top-10 left-6 -z-10 h-20 w-28 bg-[radial-gradient(circle,#9dc2ff_1.5px,transparent_2px)] bg-size-[16px_16px]" />
       <div className="relative mx-auto grid max-w-7xl auto-rows-fr grid-rows-[auto] gap-y-4 md:grid-rows-none md:grid-cols-[1fr_.85fr_1fr] md:gap-x-6 lg:gap-x-10">
         <SectionReveal as="header" amount={.35} variants={headerContainer} className="mb-4 self-start text-center md:sticky md:top-[20svh] md:col-start-2 md:row-span-3 md:row-start-1">
           <motion.p variants={eyebrowReveal} className="inline-flex items-center gap-2.5 rounded-full bg-white/80 px-5 py-2 text-sm font-semibold tracking-wide text-blue-700 shadow-xs shadow-blue-200/60 sm:text-base">

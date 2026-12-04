@@ -39,7 +39,7 @@
 
 @layer components {
   .section-feature-card {
-    @apply border border-white/65 bg-white/65 shadow-sm shadow-blue-200/60 motion-safe:transition-[translate, background-color, border-color, box-shadow] motion-safe:duration-300;
+    @apply border border-white/65 bg-white/65 shadow-sm shadow-blue-200/60 motion-safe:transition-[translate,background-color,border-color,box-shadow] motion-safe:duration-300;
   }
 
   .section-feature-card .feature-card-icon {
@@ -141,7 +141,7 @@
   }
 
   .type-display {
-    @apply text-[clamp(2.5rem, 5.2vw, 5.75rem)] leading-[.96] font-medium tracking-[-.065em];
+    @apply text-[clamp(2.5rem,5.2vw,5.75rem)] leading-[.96] font-medium tracking-[-.065em];
   }
 
   .home-section-spacing {
@@ -181,7 +181,7 @@
   }
 
   .action-motion:not(:disabled) {
-    @apply transition-[background-color, border-color, box-shadow, color] duration-200 ease-out motion-reduce:transition-none;
+    @apply transition-[background-color,border-color,box-shadow,color] duration-200 ease-out motion-reduce:transition-none;
   }
 
   @media (prefers-reduced-motion: no-preference) {

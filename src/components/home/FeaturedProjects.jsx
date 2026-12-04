@@ -240,9 +240,10 @@ export default function FeaturedProjects() {
       id="projects"
       ref={section}
       aria-labelledby="featured-projects-title"
-      className={`about-section-background text-[#102764] ${reducedMotion ? '' : 'h-[300svh]'}`}
+      className={`bg-white text-[#102764] ${reducedMotion ? '' : 'h-[300svh]'}`}
     >
-      <div className={`home-section-spacing ${reducedMotion ? '' : 'sticky top-0 flex h-svh flex-col justify-center'}`}>
+      <div className={`home-section-spacing relative isolate overflow-hidden bg-white ${reducedMotion ? '' : 'sticky top-0 flex h-svh flex-col justify-center'}`}>
+        <span aria-hidden="true" className="pointer-events-none absolute top-10 left-6 -z-10 h-20 w-28 bg-[radial-gradient(circle,#9dc2ff_1.5px,transparent_2px)] bg-size-[16px_16px]" />
         <div className="mx-auto w-full max-w-[1800px]">
           <motion.header
             initial={reducedMotion ? false : 'hidden'}

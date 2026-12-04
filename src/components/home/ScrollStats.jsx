@@ -3,6 +3,7 @@ import { motion, useMotionValue, useReducedMotion, useScroll, useTransform } fro
 import { LuLayers, LuUsersRound } from 'react-icons/lu'
 import { siteLogo } from '../../app/siteAssets.js'
 import { ImpactStatItems } from './HomeImpact.jsx'
+import SectionCornerCircles from './SectionCornerCircles.jsx'
 import { headerContainer, headingReveal, subheadingReveal } from './sectionReveal.js'
 
 const shortViewport = window.matchMedia('(max-height: 550px)')
@@ -78,7 +79,7 @@ export default function ScrollStats() {
   return (
     <section ref={section} aria-labelledby="scroll-stats-title" className={animated ? 'h-[380svh]' : ''}>
       <div className={`about-section-background home-section-spacing isolate flex flex-col items-center gap-3 overflow-hidden text-[#102764] ${animated ? 'sticky top-0 h-svh' : 'relative'}`}>
-        <div aria-hidden="true" className="absolute top-5 left-5 -z-10 h-14 w-24 bg-[radial-gradient(circle,#9dc2ff_1px,transparent_1.5px)] bg-size-[14px_14px]" />
+        <SectionCornerCircles corners={['top-left', 'bottom-right']} />
         <motion.header
           initial={reducedMotion ? false : 'hidden'}
           whileInView="visible"

@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { FiArrowUpRight, FiCode, FiHeadphones, FiLayout, FiSearch, FiShoppingCart, FiZap } from 'react-icons/fi'
 import { LuPuzzle, LuRefreshCw, LuTrendingUp } from 'react-icons/lu'
 import { Link } from 'react-router-dom'
+import SectionCornerCircles from '../home/SectionCornerCircles.jsx'
 import SectionReveal from '../home/SectionReveal.jsx'
 import { eyebrowReveal, headerContainer, headingReveal, subheadingReveal } from '../home/sectionReveal.js'
 
@@ -24,6 +25,7 @@ export default function ServicesStack() {
 
   return (
     <section id="services" aria-labelledby="services-stack-heading" className="about-section-background home-section-spacing relative isolate overflow-clip text-[#102764]">
+      <SectionCornerCircles corners={['top-left', 'bottom-right']} />
       <div className="mx-auto max-w-6xl">
         <SectionReveal as="header" amount={.35} variants={headerContainer} className="mx-auto mb-10 max-w-2xl text-center">
           <motion.p variants={eyebrowReveal} className="type-label text-blue-700">Made to Work Together</motion.p>
