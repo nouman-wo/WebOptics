@@ -22,12 +22,12 @@ export default function ServicesStack() {
   const reduceMotion = useReducedMotion()
 
   return (
-    <section aria-labelledby="services-stack-heading" className="about-section-background relative isolate overflow-clip px-5 py-14 text-[#102764] sm:px-8 sm:py-16 lg:px-[4.25%]">
+    <section aria-labelledby="services-stack-heading" className="about-section-background home-section-spacing relative isolate overflow-clip text-[#102764]">
       <div className="mx-auto max-w-6xl">
         <SectionReveal as="header" className="mx-auto mb-10 max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-[.16em] text-blue-600">Made to work together</p>
+          <p className="type-label text-blue-700">Made to Work Together</p>
           <h2 id="services-stack-heading" className="type-section mt-3">One partner. <span className="text-blue-600">Every next step.</span></h2>
-          <p className="mt-3 text-base leading-7 text-[#526586]">Scroll through the capabilities that help turn your goals into dependable digital products.</p>
+          <p className="type-lead mx-auto mt-3 max-w-[46ch]">Scroll through the capabilities that help turn your goals into dependable digital products.</p>
         </SectionReveal>
 
         <ol className="space-y-5">

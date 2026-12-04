@@ -765,9 +765,6 @@ const FlexCarousel = ({
         pointer.startPos = pos + (pointer.x - pointer.startX);
         animating = true;
       }
-      if (layout?.rowOffset !== m.rowOffset) {
-        container.style.setProperty('--flex-carousel-caption-x', `${-m.rowOffset}px`);
-      }
       layout = m;
       if (s.pageProgress && !pointer.dragging) {
         const progress = s.pageProgress.get();
@@ -1328,7 +1325,6 @@ const FlexCarousel = ({
       <style>{STYLE}</style>
       {captions && current && revealed && (
         <div
-          style={{ translate: focusOpen ? '0' : 'var(--flex-carousel-caption-x, 0px)' }}
           className="pointer-events-none absolute inset-x-0 top-[calc(50%_+_var(--flex-carousel-half)_*_var(--flex-carousel-lift,1)_+_var(--flex-carousel-caption-gap))] flex flex-col items-center gap-1.5 px-4 text-center animate-[flex-carousel-reveal_900ms_ease_both] motion-reduce:animate-none"
           aria-hidden="true"
         >

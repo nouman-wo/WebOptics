@@ -28,7 +28,7 @@ export default function HomeAbout() {
   return (
     <section
       aria-labelledby="home-about-heading"
-      className="about-section-background relative isolate overflow-hidden px-5 py-12 text-[#102764] sm:px-[4.25%] lg:py-16"
+      className="about-section-background home-section-spacing relative isolate overflow-hidden text-[#102764]"
     >
       <div className="mx-auto max-w-7xl">
         <div aria-hidden="true" className="absolute top-5 left-5 -z-10 h-14 w-24 bg-[radial-gradient(circle,#9dc2ff_1px,transparent_1.5px)] bg-size-[14px_14px]" />
@@ -41,10 +41,10 @@ export default function HomeAbout() {
               </p>
               <span aria-hidden="true" className="h-px w-14 bg-linear-to-r from-blue-600 to-transparent" />
             </motion.div>
-            <motion.h2 id="home-about-heading" variants={reveal} custom={{ x: -22, y: 0, delay: .08 }} className="type-section mt-4">
+            <motion.h2 id="home-about-heading" variants={reveal} custom={{ x: -22, y: 0, delay: .08 }} className="type-section mt-3">
               Who We <span className="text-blue-600">Are?</span>
             </motion.h2>
-            <motion.p variants={reveal} custom={{ x: 16, y: 0, delay: .16 }} className="type-lead mt-4 max-w-[44ch] text-[#465b84]">
+            <motion.p variants={reveal} custom={{ x: 16, y: 0, delay: .16 }} className="type-lead mt-3 max-w-[44ch]">
               We’re a team of developers and designers who turn ideas into websites, applications, and custom software. We focus on quality, performance, and the outcomes that matter to your business.
             </motion.p>
             <motion.div variants={reveal} custom={{ y: 14, delay: .24 }} className="mt-6 flex items-center gap-4">

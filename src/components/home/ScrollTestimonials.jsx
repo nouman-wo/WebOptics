@@ -67,13 +67,13 @@ function ClientQuote({ review, index }) {
 
 export default function ScrollTestimonials() {
   return (
-    <section aria-labelledby="scroll-reviews-title" className="about-section-background relative isolate px-5 py-16 text-[#102764] sm:px-8 lg:py-24">
+    <section aria-labelledby="scroll-reviews-title" className="about-section-background home-section-spacing relative isolate text-[#102764]">
       <SectionCornerCircles corners={['top-left', 'bottom-right']} />
       <div className="relative mx-auto grid max-w-7xl auto-rows-fr grid-rows-[auto] gap-y-4 md:grid-rows-none md:grid-cols-[1fr_.85fr_1fr] md:gap-x-6 lg:gap-x-10">
         <header className="mb-4 self-start text-center md:sticky md:top-[20svh] md:col-start-2 md:row-span-3 md:row-start-1">
-          <p className="text-xs font-semibold tracking-[.18em] text-blue-700 uppercase">Reviews</p>
-          <h2 id="scroll-reviews-title" className="mt-3 text-[clamp(2.5rem,4.8vw,4.5rem)] leading-none font-medium tracking-tight">
-            Hear from <em className="block font-normal text-blue-600">our clients</em>
+          <p className="type-label text-blue-700">Reviews</p>
+          <h2 id="scroll-reviews-title" className="type-section mt-3">
+            Hear from <span className="block text-blue-600">our clients</span>
           </h2>
         </header>
         {scrollReviews.map((review, index) => <ClientQuote key={review.service ?? review.name} review={review} index={index} />)}

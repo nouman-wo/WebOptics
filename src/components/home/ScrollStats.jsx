@@ -76,13 +76,13 @@ export default function ScrollStats() {
 
   return (
     <section ref={section} aria-labelledby="scroll-stats-title" className={animated ? 'h-[380svh]' : ''}>
-      <div className={`about-section-background isolate flex flex-col items-center gap-3 overflow-hidden px-5 py-[3svh] text-[#102764] ${animated ? 'sticky top-0 h-svh' : 'relative'}`}>
+      <div className={`about-section-background home-section-spacing isolate flex flex-col items-center gap-3 overflow-hidden text-[#102764] ${animated ? 'sticky top-0 h-svh' : 'relative'}`}>
         <div aria-hidden="true" className="absolute top-5 left-5 -z-10 h-14 w-24 bg-[radial-gradient(circle,#9dc2ff_1px,transparent_1.5px)] bg-size-[14px_14px]" />
         <header className="text-center">
-          <h2 id="scroll-stats-title" className="text-[clamp(2rem,min(6vw,7svh),5rem)] font-medium leading-none tracking-tight">
+          <h2 id="scroll-stats-title" className="type-section">
             Trusted by Teams<br /><span className="text-blue-600">Worldwide</span>
           </h2>
-          <p className="mx-auto mt-3 max-w-sm text-pretty text-sm text-[#465b84] sm:text-base">
+          <p className="type-lead mx-auto mt-3 max-w-[42ch]">
             Helping businesses design, build, and grow their digital products.
           </p>
         </header>

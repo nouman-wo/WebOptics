@@ -42,7 +42,7 @@ export default function HomeClients() {
   }
 
   return (
-    <section aria-labelledby="home-clients-heading" className="about-section-background relative isolate overflow-hidden from-[#eef3fc] px-5 py-12 text-[#102764] sm:px-8 lg:py-16">
+    <section aria-labelledby="home-clients-heading" className="about-section-background home-section-spacing relative isolate overflow-hidden from-[#eef3fc] text-[#102764]">
       <SectionCornerCircles />
       <div className="mx-auto max-w-7xl">
         <SectionReveal as="header" variants={reveal} custom={{ y: -14 }} className="text-center">
@@ -54,7 +54,7 @@ export default function HomeClients() {
             <span aria-hidden="true" className="h-px w-14 bg-linear-to-r from-blue-400 to-transparent sm:w-24" />
           </div>
           <h2 id="home-clients-heading" className="type-section mt-3">Our Happy <span className="text-blue-600">Clients</span></h2>
-          <p className="type-lead mt-2 text-[#465b84]">Trusted by businesses and startups worldwide.</p>
+          <p className="type-lead mt-3">Trusted by businesses and startups worldwide.</p>
         </SectionReveal>
 
         <dl className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">

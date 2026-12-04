@@ -9,7 +9,7 @@ const rocketImage = `${import.meta.env.BASE_URL}images/home/rocket.png`
 
 export default function HomeCta() {
   return (
-    <section aria-labelledby="home-cta-heading" className="about-section-background relative isolate overflow-hidden px-5 py-12 text-[#102764] sm:px-8 lg:py-20">
+    <section aria-labelledby="home-cta-heading" className="about-section-background home-section-spacing relative isolate overflow-hidden text-[#102764]">
       <SectionCornerCircles corners={['top-right', 'bottom-left']} />
       <div className="relative mx-auto max-w-7xl">
         <SectionReveal className="lg:max-w-[55%]">
@@ -17,10 +17,10 @@ export default function HomeCta() {
             <LuZap aria-hidden="true" className="size-4 fill-current" />
             Let’s Grow Together
           </motion.p>
-          <motion.h2 id="home-cta-heading" variants={reveal} custom={{ x: -20, y: 0, delay: .09 }} className="type-section mt-4 xl:text-6xl">
+          <motion.h2 id="home-cta-heading" variants={reveal} custom={{ x: -20, y: 0, delay: .09 }} className="type-section mt-3">
             Ready to Build Something <span className="text-blue-600">Amazing?</span>
           </motion.h2>
-          <motion.p variants={reveal} custom={{ delay: .17 }} className="type-lead mt-5 max-w-[43ch] text-[#465b84]">
+          <motion.p variants={reveal} custom={{ delay: .17 }} className="type-lead mt-3 max-w-[43ch]">
             Tell us what you want to build. We’ll help you turn your idea into a website, app, or custom software that works for your business.
           </motion.p>
           <motion.div variants={reveal} custom={{ delay: .25 }} className="mt-6 flex flex-wrap items-center gap-3 sm:gap-5">

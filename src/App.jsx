@@ -13,7 +13,7 @@ export default function App() {
             path={path}
             element={
               <>
-                <title>{path === '/' ? 'WebOptics' : `${label} | WebOptics`}</title>
+                <title>{path === '/' ? 'WebOptics | Web Design & Development' : `${label} | WebOptics`}</title>
                 <Component />
               </>
             }

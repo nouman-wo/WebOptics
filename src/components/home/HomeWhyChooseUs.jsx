@@ -58,7 +58,7 @@ export default function HomeWhyChooseUs() {
   return (
     <section
       aria-labelledby="home-why-heading"
-      className="relative isolate overflow-hidden bg-linear-to-br from-[#edf3fd] via-[#eaf1fc] to-blue-100 px-5 pt-14 pb-20 text-[#102764] sm:px-[4.25%] lg:pt-22 lg:pb-28"
+      className="home-section-spacing relative isolate overflow-hidden bg-linear-to-br from-[#edf3fd] via-[#eaf1fc] to-blue-100 text-[#102764]"
     >
       <SectionCornerCircles corners={['top-right', 'bottom-left']} />
 
@@ -66,15 +66,15 @@ export default function HomeWhyChooseUs() {
         <div className="grid items-center gap-8 lg:grid-cols-[1.1fr_1fr]">
           <div>
             <SectionReveal as="header">
-              <motion.p variants={reveal} custom={{ y: -12 }} className="type-label flex items-center gap-2">
+              <motion.p variants={reveal} custom={{ y: -12 }} className="type-label flex items-center gap-2 text-blue-700">
                 <span aria-hidden="true" className="size-2 rounded-full bg-blue-600" />
                 Why Choose Us
                 <span aria-hidden="true" className="ml-2 h-px w-12 bg-linear-to-r from-blue-400 to-transparent" />
               </motion.p>
-              <motion.h2 id="home-why-heading" variants={reveal} custom={{ x: -22, y: 0, delay: .08 }} className="type-section mt-4">
+              <motion.h2 id="home-why-heading" variants={reveal} custom={{ x: -22, y: 0, delay: .08 }} className="type-section mt-3">
                 Why Choose <span className="block text-blue-600">WebOptics?</span>
               </motion.h2>
-              <motion.p variants={reveal} custom={{ x: 16, y: 0, delay: .16 }} className="type-lead mt-4 max-w-[40ch] text-[#465b84]">
+              <motion.p variants={reveal} custom={{ x: 16, y: 0, delay: .16 }} className="type-lead mt-3 max-w-[40ch]">
                 We go beyond coding. Here’s how we help businesses build and grow online.
               </motion.p>
             </SectionReveal>

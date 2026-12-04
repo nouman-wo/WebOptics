@@ -32,15 +32,15 @@ const faqs = [
 
 export default function HomeFaq() {
   return (
-    <section id="faq" tabIndex={-1} aria-labelledby="home-faq-heading" className="about-section-background relative isolate overflow-hidden px-5 py-14 text-[#102764] sm:px-8 lg:py-20">
+    <section id="faq" tabIndex={-1} aria-labelledby="home-faq-heading" className="about-section-background home-section-spacing relative isolate overflow-hidden text-[#102764]">
       <span aria-hidden="true" className="pointer-events-none absolute top-24 left-5 -z-10 h-14 w-20 bg-[radial-gradient(circle,#9dc2ff_1px,transparent_1.5px)] bg-size-[14px_14px]" />
       <div className="mx-auto max-w-7xl">
         <SectionReveal as="header" variants={reveal} custom={{ x: -18, y: 0 }} className="mx-auto max-w-3xl text-center">
           <p className="type-label inline-block rounded-lg bg-blue-100/70 px-4 py-2 text-blue-700">FAQs</p>
-          <h2 id="home-faq-heading" className="type-section mt-4">
+          <h2 id="home-faq-heading" className="type-section mt-3">
             Frequently Asked <span className="text-blue-600">Questions</span>
           </h2>
-          <p className="type-lead mx-auto mt-3 max-w-xl text-[#465b84]">
+          <p className="type-lead mx-auto mt-3 max-w-xl">
             Find answers to common questions about our services and how we work.
           </p>
         </SectionReveal>
