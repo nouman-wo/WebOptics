@@ -7,13 +7,14 @@ export default function App() {
   return (
     <Routes>
       <Route element={<RootLayout />}>
-        {siteRoutes.map(({ path, label, Component }) => (
+        {siteRoutes.map(({ path, title, description, Component }) => (
           <Route
             key={path}
             path={path}
             element={
               <>
-                <title>{path === '/' ? 'WebOptics | Web Design & Development' : `${label} | WebOptics`}</title>
+                <title>{title}</title>
+                <meta name="description" content={description} />
                 <Component />
               </>
             }

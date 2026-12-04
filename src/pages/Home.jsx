@@ -1,11 +1,12 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
+import { homeSectionRoutes } from '../app/siteRoutes.js'
 import HomeHero from '../components/home/HomeHero.jsx'
 // import HomeBrandHero from '../components/home/HomeBrandHero.jsx'
 import ServicesStack from '../components/services/ServicesStack.jsx'
 import FeaturedProjects from '../components/home/FeaturedProjects.jsx'
 // import HomeServices from '../components/home/HomeServices.jsx'
-import HomeAbout from '../components/home/HomeAbout.jsx'
+// import HomeAbout from '../components/home/HomeAbout.jsx'
 import HomeWhyChooseUs from '../components/home/HomeWhyChooseUs.jsx'
 // import HomeTeam from '../components/home/HomeTeam.jsx'
 import TeamCarousel from '../components/home/TeamCarousel.jsx'
@@ -19,16 +20,24 @@ import HomeFaq from '../components/home/HomeFaq.jsx'
 import HomeClientsSpiral from '../components/home/HomeClientsSpiral.jsx'
 
 export default function Home() {
-  const { hash, key } = useLocation()
+  const { pathname, hash, key } = useLocation()
+  const isFirstRender = useRef(true)
 
   useEffect(() => {
-    if (!hash) return
-
-    const target = document.getElementById(hash.slice(1))
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    target?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' })
-    target?.focus({ preventScroll: true })
-  }, [hash, key])
+    const behavior = reduceMotion ? 'auto' : 'smooth'
+    const sectionId = hash ? hash.slice(1) : homeSectionRoutes[pathname]
+
+    if (sectionId && sectionId !== 'home') {
+      const target = document.getElementById(sectionId)
+      target?.scrollIntoView({ behavior, block: 'start' })
+      target?.focus({ preventScroll: true })
+    } else if (!isFirstRender.current) {
+      window.scrollTo({ top: 0, behavior })
+    }
+
+    isFirstRender.current = false
+  }, [pathname, hash, key])
 
   return (
     <>
@@ -37,7 +46,7 @@ export default function Home() {
       <ServicesStack />
       {/* <FeaturedProjects /> */}
       {/* <HomeServices /> */}
-      <HomeAbout />
+      {/* <HomeAbout /> */}
       <HomeWhyChooseUs />
       {/* <HomeTeam /> */}
       <TeamCarousel>
@@ -47,12 +56,15 @@ export default function Home() {
       {/* <HomeImpact /> */}
       <ScrollStats />
       {/* <HomeCta /> */}
-            <FeaturedProjects />
+      <FeaturedProjects />
 
       {/* <HomeClients /> */}
       <HomeClientsSpiral />
-            <HomeFaq />
+      <HomeFaq />
 
     </>
   )
 }
+//first section after hero cirle on top left nd rith bottom
+//second section pure white bg with some dots on top left side 
+//3rd section circle on t left bottom nd right top

@@ -228,7 +228,7 @@ export default function HomeHero() {
               ))}
             </div>
             <Link
-              to="/#services"
+              to="/services"
               aria-label="Scroll to homepage services"
               className="action-motion grid size-10 shrink-0 place-items-center rounded-full border border-white/25 text-sky-100 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-200 sm:size-12"
             >

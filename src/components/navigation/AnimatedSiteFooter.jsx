@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import { LuArrowRight } from 'react-icons/lu'
-import { FaFacebookF, FaGithub, FaLinkedinIn, FaVimeoV, FaYoutube } from 'react-icons/fa'
-import { FaXTwitter } from 'react-icons/fa6'
+import { FaFacebookF, FaGithub, FaLinkedinIn, FaWordpressSimple } from 'react-icons/fa'
 import { siteLogo } from '../../app/siteAssets.js'
 import SectionReveal from '../home/SectionReveal.jsx'
 
@@ -14,20 +13,18 @@ const aboutLinks = [
 ]
 
 const serviceLinks = [
-  { to: '/services#web-design', label: 'Web Design & UX' },
-  { to: '/services#web-development', label: 'Web Development' },
-  { to: '/services#seo', label: 'SEO Optimization' },
-  { to: '/services#e-commerce', label: 'E-commerce Solutions' },
-  { to: '/services#maintenance', label: 'Maintenance & Support' },
+  { to: '/services', label: 'Web Design & UX' },
+  { to: '/services', label: 'Web Development' },
+  { to: '/services', label: 'SEO Optimization' },
+  { to: '/services', label: 'E-commerce Solutions' },
+  { to: '/services', label: 'Maintenance & Support' },
 ]
 
 const socialLinks = [
-  { label: 'Facebook', Icon: FaFacebookF, url: import.meta.env.VITE_FACEBOOK_URL },
-  { label: 'X', Icon: FaXTwitter, url: import.meta.env.VITE_X_URL },
-  { label: 'LinkedIn', Icon: FaLinkedinIn, url: import.meta.env.VITE_LINKEDIN_URL },
-  { label: 'GitHub', Icon: FaGithub, url: import.meta.env.VITE_GITHUB_URL },
-  { label: 'YouTube', Icon: FaYoutube, url: import.meta.env.VITE_YOUTUBE_URL },
-  { label: 'Vimeo', Icon: FaVimeoV, url: import.meta.env.VITE_VIMEO_URL },
+  { label: 'Facebook', Icon: FaFacebookF, url: 'https://www.facebook.com/weboptics.co/' },
+  { label: 'LinkedIn', Icon: FaLinkedinIn, url: 'https://www.linkedin.com/company/weboptics/' },
+  { label: 'GitHub', Icon: FaGithub, url: 'https://github.com/weboptics' },
+  { label: 'WordPress', Icon: FaWordpressSimple, url: 'https://profiles.wordpress.org/weboptics/' },
 ]
 
 const revealVariants = {
@@ -89,13 +86,15 @@ export default function AnimatedSiteFooter() {
           <ul className="mt-5 flex flex-wrap gap-2" aria-label="Social profiles">
             {socialLinks.map(({ label, Icon, url }) => (
               <li key={label}>
-                {url ? (
-                  <a href={url} aria-label={label} className="grid size-8 place-items-center rounded-full border border-blue-300/15 bg-blue-900/35 text-blue-100 transition duration-200 hover:-translate-y-0.5 hover:border-blue-300/50 hover:bg-blue-600/40 hover:text-white motion-reduce:transition-none">
-                    <Icon aria-hidden="true" className="size-3.5" />
-                  </a>
-                ) : (
-                  <span aria-hidden="true" className="grid size-8 place-items-center rounded-full border border-blue-300/15 bg-blue-900/35 text-blue-100 opacity-55"><Icon className="size-3.5" /></span>
-                )}
+                <a
+                  href={url}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={label}
+                  className="grid size-8 place-items-center rounded-full border border-blue-300/15 bg-blue-900/35 text-blue-100 transition duration-200 hover:-translate-y-0.5 hover:border-blue-300/50 hover:bg-blue-600/40 hover:text-white motion-reduce:transition-none"
+                >
+                  <Icon aria-hidden="true" className="size-3.5" />
+                </a>
               </li>
             ))}
           </ul>
@@ -144,7 +143,7 @@ export default function AnimatedSiteFooter() {
         <p>© {new Date().getFullYear()} WebOptics. All rights reserved.</p>
         <nav aria-label="Legal links" className="flex flex-wrap items-center gap-4">
           <Link to="/privacy-policy" className="text-white/75 transition-colors hover:text-white motion-reduce:transition-none">Privacy Policy</Link>
-          <Link to="/contact" className="text-white/75 transition-colors hover:text-white motion-reduce:transition-none">Support</Link>
+          <Link to="/support" className="text-white/75 transition-colors hover:text-white motion-reduce:transition-none">Support</Link>
         </nav>
       </div>
     </footer>

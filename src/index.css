@@ -1,11 +1,35 @@
 @import "tailwindcss";
+
 @theme {
   --font-site: var(--font-sans);
 }
 
 @layer base {
+
+  html,
   body {
-    @apply font-site text-base leading-relaxed;
+    @apply font-site antialiased;
+    font-family: var(--font-site);
+  }
+
+  body {
+    @apply text-base leading-relaxed;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-site);
   }
 
   h1 {
@@ -15,7 +39,7 @@
 
 @layer components {
   .section-feature-card {
-    @apply border border-white/65 bg-white/65 shadow-sm shadow-blue-200/60 motion-safe:transition-[translate,background-color,border-color,box-shadow] motion-safe:duration-300;
+    @apply border border-white/65 bg-white/65 shadow-sm shadow-blue-200/60 motion-safe:transition-[translate, background-color, border-color, box-shadow] motion-safe:duration-300;
   }
 
   .section-feature-card .feature-card-icon {
@@ -28,8 +52,13 @@
     }
 
     @media (prefers-reduced-motion: no-preference) {
-      .section-feature-card:hover { translate: 0 -5px; }
-      .section-feature-card:hover .feature-card-icon { transform: scale(1.12) rotate(-6deg); }
+      .section-feature-card:hover {
+        translate: 0 -5px;
+      }
+
+      .section-feature-card:hover .feature-card-icon {
+        transform: scale(1.12) rotate(-6deg);
+      }
     }
   }
 
@@ -112,7 +141,7 @@
   }
 
   .type-display {
-    @apply text-[clamp(2.5rem,5.2vw,5.75rem)] leading-[.96] font-medium tracking-[-.065em];
+    @apply text-[clamp(2.5rem, 5.2vw, 5.75rem)] leading-[.96] font-medium tracking-[-.065em];
   }
 
   .home-section-spacing {
@@ -124,7 +153,7 @@
   }
 
   .type-section {
-    @apply text-3xl leading-[1.12] font-semibold tracking-tight text-balance sm:text-4xl lg:text-5xl;
+    @apply text-3xl leading-[1.08] font-[650] tracking-[-0.035em] text-balance sm:text-4xl lg:text-5xl;
   }
 
   .type-label {
@@ -152,7 +181,7 @@
   }
 
   .action-motion:not(:disabled) {
-    @apply transition-[background-color,border-color,box-shadow,color] duration-200 ease-out motion-reduce:transition-none;
+    @apply transition-[background-color, border-color, box-shadow, color] duration-200 ease-out motion-reduce:transition-none;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -220,11 +249,21 @@
 }
 
 @keyframes action-light-sweep {
-  to { background-position: 0 0; }
+  to {
+    background-position: 0 0;
+  }
 }
 
 @keyframes action-icon-nudge {
-  from { transform: translateX(0); }
-  55% { transform: translateX(4px) rotate(-8deg) scale(1.16); }
-  to { transform: translateX(2px) scale(1.06); }
+  from {
+    transform: translateX(0);
+  }
+
+  55% {
+    transform: translateX(4px) rotate(-8deg) scale(1.16);
+  }
+
+  to {
+    transform: translateX(2px) scale(1.06);
+  }
 }

@@ -1,3 +1,16 @@
+import { useEffect } from 'react'
+import PrivacyPolicyHero from '../components/privacyPolicy/PrivacyPolicyHero.jsx'
+import PrivacyPolicyContent from '../components/privacyPolicy/PrivacyPolicyContent.jsx'
+
 export default function PrivacyPolicy() {
-  return <h1>Privacy Policy</h1>
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
+
+  return (
+    <>
+      <PrivacyPolicyHero />
+      <PrivacyPolicyContent />
+    </>
+  )
 }
