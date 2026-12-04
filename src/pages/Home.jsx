@@ -6,7 +6,8 @@ import ServicesStack from '../components/services/ServicesStack.jsx'
 // import HomeServices from '../components/home/HomeServices.jsx'
 import HomeAbout from '../components/home/HomeAbout.jsx'
 import HomeWhyChooseUs from '../components/home/HomeWhyChooseUs.jsx'
-import HomeTeam from '../components/home/HomeTeam.jsx'
+// import HomeTeam from '../components/home/HomeTeam.jsx'
+import TeamCarousel from '../components/home/TeamCarousel.jsx'
 // import HomeTestimonials from '../components/home/HomeTestimonials.jsx'
 import ScrollTestimonials from '../components/home/ScrollTestimonials.jsx'
 // import HomeImpact from '../components/home/HomeImpact.jsx'
@@ -34,9 +35,11 @@ export default function Home() {
       {/* <HomeServices /> */}
       <HomeAbout />
       <HomeWhyChooseUs />
-      <HomeTeam />
-      {/* <HomeTestimonials /> */}
-      <ScrollTestimonials />
+      {/* <HomeTeam /> */}
+      <TeamCarousel>
+        {/* <HomeTestimonials /> */}
+        <ScrollTestimonials />
+      </TeamCarousel>
       {/* <HomeImpact /> */}
       <ScrollStats />
       <HomeCta />

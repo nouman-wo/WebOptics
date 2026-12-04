@@ -6,16 +6,12 @@ import { homeHeroImage } from '../../app/siteAssets.js'
 import SectionReveal from './SectionReveal.jsx'
 import { sectionReveal as reveal } from './sectionReveal.js'
 
+import { teamMembers } from './teamMembers.js'
+
 const placeholderPortrait = `${import.meta.env.BASE_URL}images/team/placeholder-suit.jpg`
 const profileIcons = [FaGithub, FaLinkedin, LuGlobe]
 
-const members = [
-  { name: 'Muhammad Nouman Afzal', role: 'Full Stack Developer' },
-  { name: 'Ayesha Khan', role: 'UI/UX Designer' },
-  { name: 'Ali Raza', role: 'Backend Developer' },
-  { name: 'Sara Ahmed', role: 'Frontend Developer' },
-  { name: 'Usman Tariq', role: 'DevOps Engineer' },
-]
+
 
 function TeamMemberCard({ name, role, index }) {
   return (
@@ -76,7 +72,7 @@ export default function HomeTeam() {
         </SectionReveal>
 
         <ul className="mt-7 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
-          {members.map((member, index) => (
+          {teamMembers.map((member, index) => (
             <TeamMemberCard key={member.name} {...member} index={index} />
           ))}
         </ul>
